@@ -17,12 +17,12 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@astrojs/node": "^11.1.12",
+    "@astrojs/node": "^11.1.14",
     "@types/node": "^26.6.6",
     "happy-dom": "^21.0.4",
-    "oxlint": "^1.93.0",
+    "oxlint": "^1.95.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   }
 }
