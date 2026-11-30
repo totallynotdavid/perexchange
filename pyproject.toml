@@ -11,7 +11,7 @@ maintainers = [
     { name = "David Duran", email = "dadch1404@gmail.com" },
 ]
 
-dependencies = ["holidays>=0.108"]
+dependencies = ["holidays>=0.109"]
 
 [project.optional-dependencies]
 dev = [
@@ -19,7 +19,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.17.5",
+    "ruff>=0.17.6",
     "build>=1.6.1",
     "twine>=7.0.0",
 ]
