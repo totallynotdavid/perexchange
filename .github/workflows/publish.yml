@@ -6,6 +6,14 @@ on:
   # A pull request or a manual run is a dry run. It builds and checks the release
   # without publishing, and skips the steps that need a tag.
   pull_request:
+    paths:
+      - packages/**
+      - tools/**
+      - pyproject.toml
+      - uv.lock
+      - mise.toml
+      - .github/release-notes.md
+      - .github/workflows/publish.yml
   workflow_dispatch:
 
 concurrency:
@@ -51,8 +59,11 @@ jobs:
           done <<< "$names"
           exit "$missing"
 
+  # The ci workflow runs the same checks on a pull request or a manual run, so only a tag
+  # needs them here.
   verify:
     name: Verify release
+    if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
 
     permissions:
@@ -65,7 +76,6 @@ jobs:
           persist-credentials: false
 
       - name: Require a master branch commit
-        if: startsWith(github.ref, 'refs/tags/')
         run: |
           git fetch origin master --no-tags
           git merge-base --is-ancestor "$GITHUB_SHA" origin/master
@@ -81,6 +91,9 @@ jobs:
   build:
     name: Build release artifacts
     needs: verify
+    # The verify job is skipped on a dry run. Without this condition, this job
+    # would be skipped too.
+    if: ${{ !cancelled() && !failure() }}
     runs-on: ubuntu-latest
 
     permissions:

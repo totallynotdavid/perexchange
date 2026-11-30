@@ -3,15 +3,20 @@ name: codeql
 on:
   push:
     branches: ["master"]
-    paths: ["**/*.py", "**/pyproject.toml"]
+    paths: ["**/*.py", "**/pyproject.toml", ".github/workflows/**"]
   pull_request:
-    paths: ["**/*.py", "**/pyproject.toml"]
+    paths: ["**/*.py", "**/pyproject.toml", ".github/workflows/**"]
   schedule:
     - cron: "0 5 * * 1" # Every Monday at 05:00 UTC
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   analyze:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     permissions:
       actions: read
@@ -25,6 +30,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:

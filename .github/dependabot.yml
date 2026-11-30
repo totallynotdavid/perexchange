@@ -13,8 +13,10 @@ updates:
           - minor
           - patch
     ignore:
-      - dependency-name: python-dateutil
+      # @astrojs/check does not accept TypeScript 7 yet.
       - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: uv
     directories:
@@ -29,8 +31,10 @@ updates:
           - minor
           - patch
     ignore:
+      # holidays requires python-dateutil below 3.
       - dependency-name: python-dateutil
-      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directories:
@@ -45,6 +49,3 @@ updates:
           - major
           - minor
           - patch
-    ignore:
-      - dependency-name: python-dateutil
-      - dependency-name: typescript
