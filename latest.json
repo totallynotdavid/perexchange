@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T02:43:37Z",
+ "generated_at": "2026-12-02T02:44:05Z",
  "library_version": "2.1.0",
  "rates": [
   {
@@ -8,7 +8,7 @@
    "name": "cambioseguro",
    "buy": 3.46,
    "sell": 3.488,
-   "timestamp": "2026-12-02T02:43:07Z"
+   "timestamp": "2026-12-02T02:43:59Z"
   },
   {
    "id": "cambioseguro-comparative",
@@ -16,7 +16,7 @@
    "name": "cambioseguro_comparative",
    "buy": 3.4406,
    "sell": 3.5108,
-   "timestamp": "2026-12-02T02:43:07Z"
+   "timestamp": "2026-12-02T02:43:59Z"
   },
   {
    "id": "cambioseguro-paralelo",
@@ -24,7 +24,7 @@
    "name": "cambioseguro_paralelo",
    "buy": 3.437,
    "sell": 3.508,
-   "timestamp": "2026-12-02T02:43:07Z"
+   "timestamp": "2026-12-02T02:43:59Z"
   },
   {
    "id": "cambiafx",
@@ -32,7 +32,7 @@
    "name": "cambiafx",
    "buy": 3.46,
    "sell": 3.484,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:43:59Z"
   },
   {
    "id": "cambiosol",
@@ -40,7 +40,7 @@
    "name": "cambiosol",
    "buy": 3.4,
    "sell": 3.55,
-   "timestamp": "2026-12-02T02:43:09Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "chapacambio",
@@ -56,7 +56,7 @@
    "name": "chaskidolar",
    "buy": 3.463,
    "sell": 3.493,
-   "timestamp": "2026-12-02T02:43:09Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "cambio-mundial",
@@ -83,28 +83,20 @@
    "timestamp": "2026-12-01T23:07:24Z"
   },
   {
-   "id": "defi-peru",
-   "source": "cuantoestaeldolar",
-   "name": "DEFI PERU",
-   "buy": 3.472,
-   "sell": 3.495,
-   "timestamp": "2026-12-01T23:19:03Z"
-  },
-  {
    "id": "gordito-digital",
    "source": "cuantoestaeldolar",
    "name": "Gordito digital",
    "buy": 3.465,
    "sell": 3.485,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:43:59Z"
   },
   {
-   "id": "metafx",
-   "source": "cuantoestaeldolar",
-   "name": "MetaFX",
-   "buy": 3.474,
-   "sell": 3.475,
-   "timestamp": "2026-12-01T23:11:24Z"
+   "id": "defiperu",
+   "source": "defiperu",
+   "name": "defiperu",
+   "buy": 3.472,
+   "sell": 3.495,
+   "timestamp": "2026-12-02T02:43:59Z"
   },
   {
    "id": "dichikash",
@@ -112,7 +104,7 @@
    "name": "dichikash",
    "buy": 3.469,
    "sell": 3.494,
-   "timestamp": "2026-12-02T02:43:09Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "dinekash",
@@ -120,7 +112,7 @@
    "name": "dinekash",
    "buy": 3.465,
    "sell": 3.5,
-   "timestamp": "2026-12-02T02:43:09Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "dolarex",
@@ -128,7 +120,7 @@
    "name": "dolarex",
    "buy": 3.4,
    "sell": 3.5,
-   "timestamp": "2026-12-02T02:43:09Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "dollarhouse",
@@ -136,7 +128,7 @@
    "name": "dollarhouse",
    "buy": 3.47,
    "sell": 3.481,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "inkamoney",
@@ -144,7 +136,7 @@
    "name": "inkamoney",
    "buy": 3.4650000000000003,
    "sell": 3.4899999999999998,
-   "timestamp": "2026-12-02T02:43:13Z"
+   "timestamp": "2026-12-02T02:44:05Z"
   },
   {
    "id": "inticambio",
@@ -152,7 +144,7 @@
    "name": "inticambio",
    "buy": 3.473,
    "sell": 3.483,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "kambioonline",
@@ -168,7 +160,7 @@
    "name": "marketdollar",
    "buy": 3.465,
    "sell": 3.485,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "masscambio",
@@ -176,7 +168,15 @@
    "name": "masscambio",
    "buy": 3.405,
    "sell": 4.05,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:44:00Z"
+  },
+  {
+   "id": "metafx",
+   "source": "metafx",
+   "name": "metafx",
+   "buy": 3.474,
+   "sell": 3.475,
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "moneyhouse",
@@ -184,7 +184,7 @@
    "name": "moneyhouse",
    "buy": 3.477,
    "sell": 3.483,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "moneyplus",
@@ -192,7 +192,7 @@
    "name": "moneyplus",
    "buy": 3.4,
    "sell": 3.5,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "okane",
@@ -208,7 +208,7 @@
    "name": "srcambio",
    "buy": 3.465,
    "sell": 3.48,
-   "timestamp": "2026-12-02T02:43:08Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "tkambio",
@@ -216,7 +216,7 @@
    "name": "tkambio",
    "buy": 3.462,
    "sell": 3.496,
-   "timestamp": "2026-12-02T02:43:10Z"
+   "timestamp": "2026-12-02T02:44:02Z"
   },
   {
    "id": "tkambio-5000",
@@ -224,7 +224,7 @@
    "name": "tkambio_5000",
    "buy": 3.465,
    "sell": 3.493,
-   "timestamp": "2026-12-02T02:43:10Z"
+   "timestamp": "2026-12-02T02:44:02Z"
   },
   {
    "id": "tkambio-10000",
@@ -232,7 +232,7 @@
    "name": "tkambio_10000",
    "buy": 3.466,
    "sell": 3.492,
-   "timestamp": "2026-12-02T02:43:10Z"
+   "timestamp": "2026-12-02T02:44:02Z"
   },
   {
    "id": "tucambista",
@@ -240,7 +240,7 @@
    "name": "tucambista",
    "buy": 3.459,
    "sell": 3.488,
-   "timestamp": "2026-12-02T02:43:09Z"
+   "timestamp": "2026-12-02T02:44:00Z"
   },
   {
    "id": "westernunion",
@@ -248,7 +248,7 @@
    "name": "westernunion",
    "buy": 3.462,
    "sell": 3.487,
-   "timestamp": "2026-12-02T02:43:10Z"
+   "timestamp": "2026-12-02T02:44:01Z"
   }
  ],
  "failures": [
@@ -259,22 +259,10 @@
    "message": "Client error '403 Forbidden' for url 'https://www.cambiomundial.com/backend/tasaCambio/daily'"
   },
   {
-   "source": "defiperu",
-   "reason": "timeout",
-   "error_type": "TimeoutError",
-   "message": "source exceeded total timeout of 30 seconds"
-  },
-  {
    "source": "mercadocambiario",
    "reason": "blocked",
    "error_type": "HTTPStatusError",
    "message": "Client error '403 Forbidden' for url 'https://www.mercadocambiario.pe/api/mercado/get/admin-data'"
-  },
-  {
-   "source": "metafx",
-   "reason": "timeout",
-   "error_type": "TimeoutError",
-   "message": "source exceeded total timeout of 30 seconds"
   }
  ]
 }
