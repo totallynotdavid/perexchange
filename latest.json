@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T22:50:18Z",
+ "generated_at": "2026-12-04T23:05:19Z",
  "library_version": "2.1.0",
  "rates": [
   {
@@ -8,7 +8,7 @@
    "name": "cambioseguro",
    "buy": 3.461,
    "sell": 3.488,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "cambioseguro-comparative",
@@ -16,7 +16,7 @@
    "name": "cambioseguro_comparative",
    "buy": 3.4448,
    "sell": 3.5042,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "cambioseguro-paralelo",
@@ -24,7 +24,7 @@
    "name": "cambioseguro_paralelo",
    "buy": 3.4506,
    "sell": 3.5099,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "cambiafx",
@@ -32,15 +32,15 @@
    "name": "cambiafx",
    "buy": 3.465,
    "sell": 3.484,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "cambiosol",
    "source": "cambiosol",
    "name": "cambiosol",
-   "buy": 3.46,
-   "sell": 3.48,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "buy": 3.2,
+   "sell": 3.6,
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "chapacambio",
@@ -54,9 +54,9 @@
    "id": "chaskidolar",
    "source": "chaskidolar",
    "name": "chaskidolar",
-   "buy": 3.461,
-   "sell": 3.478,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "buy": 3.459,
+   "sell": 3.4859999999999998,
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "cambio-mundial",
@@ -78,9 +78,9 @@
    "id": "cambio-digital",
    "source": "cuantoestaeldolar",
    "name": "Cambio Digital",
-   "buy": 3.47,
-   "sell": 3.476,
-   "timestamp": "2026-12-04T22:45:26Z"
+   "buy": 3.466,
+   "sell": 3.478,
+   "timestamp": "2026-12-04T23:03:27Z"
   },
   {
    "id": "gordito-digital",
@@ -88,7 +88,7 @@
    "name": "Gordito digital",
    "buy": 3.47,
    "sell": 3.485,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "defiperu",
@@ -96,7 +96,7 @@
    "name": "defiperu",
    "buy": 3.469,
    "sell": 3.487,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "dichikash",
@@ -104,23 +104,23 @@
    "name": "dichikash",
    "buy": 3.466,
    "sell": 3.478,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "dinekash",
    "source": "dinekash",
    "name": "dinekash",
-   "buy": 3.471,
-   "sell": 3.485,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "buy": 3.46,
+   "sell": 3.487,
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "dolarex",
    "source": "dolarex",
    "name": "dolarex",
-   "buy": 3.468,
-   "sell": 3.478,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "buy": 3.4,
+   "sell": 3.5,
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "dollarhouse",
@@ -128,31 +128,31 @@
    "name": "dollarhouse",
    "buy": 3.47,
    "sell": 3.477,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "inkamoney",
    "source": "inkamoney",
    "name": "inkamoney",
-   "buy": 3.4650000000000003,
-   "sell": 3.4789999999999996,
-   "timestamp": "2026-12-04T22:50:18Z"
+   "buy": 3.46,
+   "sell": 3.4799999999999995,
+   "timestamp": "2026-12-04T23:05:19Z"
   },
   {
    "id": "inticambio",
    "source": "inticambio",
    "name": "inticambio",
    "buy": 3.469,
-   "sell": 3.475,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "sell": 3.476,
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "kambioonline",
    "source": "kambioonline",
    "name": "kambioonline",
-   "buy": 3.469,
-   "sell": 3.475,
-   "timestamp": "2026-12-04T22:50:08Z"
+   "buy": 3.45,
+   "sell": 3.49,
+   "timestamp": "2026-12-04T23:00:35Z"
   },
   {
    "id": "marketdollar",
@@ -160,7 +160,7 @@
    "name": "marketdollar",
    "buy": 3.465,
    "sell": 3.48,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "masscambio",
@@ -168,23 +168,23 @@
    "name": "masscambio",
    "buy": 3.405,
    "sell": 4.05,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "metafx",
    "source": "metafx",
    "name": "metafx",
-   "buy": 3.466,
-   "sell": 3.478,
-   "timestamp": "2026-12-04T22:50:12Z"
+   "buy": 3.467,
+   "sell": 3.479,
+   "timestamp": "2026-12-04T23:05:12Z"
   },
   {
    "id": "moneyhouse",
    "source": "moneyhouse",
    "name": "moneyhouse",
-   "buy": 3.47,
-   "sell": 3.476,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "buy": 3.469,
+   "sell": 3.477,
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "moneyplus",
@@ -192,7 +192,7 @@
    "name": "moneyplus",
    "buy": 3.4,
    "sell": 3.5,
-   "timestamp": "2026-12-04T22:50:11Z"
+   "timestamp": "2026-12-04T23:05:11Z"
   },
   {
    "id": "okane",
@@ -208,7 +208,7 @@
    "name": "srcambio",
    "buy": 3.465,
    "sell": 3.48,
-   "timestamp": "2026-12-04T22:50:11Z"
+   "timestamp": "2026-12-04T23:05:11Z"
   },
   {
    "id": "tkambio",
@@ -216,7 +216,7 @@
    "name": "tkambio",
    "buy": 3.459,
    "sell": 3.486,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "tkambio-5000",
@@ -224,7 +224,7 @@
    "name": "tkambio_5000",
    "buy": 3.462,
    "sell": 3.483,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "tkambio-10000",
@@ -232,15 +232,15 @@
    "name": "tkambio_10000",
    "buy": 3.463,
    "sell": 3.482,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "tucambista",
    "source": "tucambista",
    "name": "tucambista",
-   "buy": 3.46,
-   "sell": 3.488,
-   "timestamp": "2026-12-04T22:50:13Z"
+   "buy": 3.457,
+   "sell": 3.486,
+   "timestamp": "2026-12-04T23:05:13Z"
   },
   {
    "id": "westernunion",
@@ -248,7 +248,7 @@
    "name": "westernunion",
    "buy": 3.46,
    "sell": 3.485,
-   "timestamp": "2026-12-04T22:50:14Z"
+   "timestamp": "2026-12-04T23:05:14Z"
   }
  ],
  "failures": [
