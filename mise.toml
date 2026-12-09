@@ -9,8 +9,8 @@ bun = "1.4.5"
 oxfmt = "0.80.0"
 
 [env]
-# uv uses the Python mise pins instead of downloading its own.
-UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+# uv takes the Python on PATH, which mise puts first, and never one it manages.
+UV_PYTHON_PREFERENCE = "only-system"
 
 [tasks.install]
 description = "Install every dependency from the lockfiles"
