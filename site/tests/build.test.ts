@@ -117,6 +117,21 @@ describe("the site built from a recorded snapshot", () => {
     expect(served).toEqual(await loadLatest(data));
   });
 
+  it("serves the houses in order as /data/ranking.json, without special rates", async () => {
+    const served = JSON.parse(await page("data/ranking.json", complete));
+
+    expect(served.buy_dollars).toHaveLength(13);
+    expect(served.sell_dollars).toHaveLength(13);
+    expect(served.buy_dollars[0]).toEqual({
+      house: "Gordito digital",
+      site: "https://cambioselgordito.com/",
+      rate: 3.455,
+      timestamp: served.generated_at,
+    });
+    expect(served.sell_dollars[0].house).toBe("Western Union");
+    expect(served.sell_dollars[0].rate).toBeCloseTo(3.441);
+  });
+
   it("shows the best rate, its house and its age before anyone types", async () => {
     const home = text(await page("index.html"));
 

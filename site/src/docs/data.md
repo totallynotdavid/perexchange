@@ -49,6 +49,42 @@ newest one is public.
   `source` is the name of the quote, not the ID of the source, because the
   answer was received and only the quote is rejected.
 
+## Ranking
+
+`/data/ranking.json` holds the houses in the order of the home page, for a
+program that wants the best rate and not the rules behind it. Any website may
+read it.
+
+```json
+{
+  "generated_at": "2026-10-08T14:30:00Z",
+  "buy_dollars": [
+    {
+      "house": "CambiaFX",
+      "site": "https://cambiafx.pe/",
+      "rate": 3.458,
+      "timestamp": "2026-10-08T14:29:48Z"
+    }
+  ],
+  "sell_dollars": [
+    {
+      "house": "CambiaFX",
+      "site": "https://cambiafx.pe/",
+      "rate": 3.435,
+      "timestamp": "2026-10-08T14:29:48Z"
+    }
+  ]
+}
+```
+
+- `buy_dollars` is for someone who buys dollars: the house that charges least
+  comes first. `sell_dollars` is for someone who sells them: the house that pays
+  most comes first.
+- `rate` is in soles for one dollar.
+- `site` is `null` when this site does not know the address of the house.
+- A rate for special cases, such as large amounts, is left out. So is one that
+  was older than 24 hours at `generated_at`.
+
 ## History
 
 Every fetch is also appended to one line of `history/YYYY-MM-DD.jsonl` on the
