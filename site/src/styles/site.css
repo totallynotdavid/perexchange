@@ -563,6 +563,7 @@ input::placeholder {
   letter-spacing: -0.02em;
   line-height: 2.75rem;
   overflow-wrap: anywhere;
+  word-spacing: -0.3em;
 }
 
 @media (min-width: 40rem) and (max-width: 61.99rem) {
@@ -913,8 +914,14 @@ details[open] > summary::before {
 }
 
 main > .cta {
-  width: min(100%, 22rem);
+  width: 100%;
   margin: 0 0 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  main > .cta {
+    width: 22rem;
+  }
 }
 
 .figures {
@@ -926,6 +933,7 @@ main > .cta {
 .figures .best-rate {
   font-size: 2.75rem;
   line-height: 3rem;
+  word-spacing: -0.3em;
 }
 
 .standing {
@@ -1137,6 +1145,7 @@ main > .cta {
   font-size: 1.5rem;
   font-weight: 500;
   line-height: 2rem;
+  word-spacing: -0.3em;
 }
 
 .reading .unit {
