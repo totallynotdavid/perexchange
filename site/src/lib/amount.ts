@@ -65,6 +65,8 @@ export interface Answer {
   note: string;
   /** One total per row, in the order of the rows. Empty strings while there is no total. */
   totals: string[];
+  /** How far each row is from the best: "+1.00" to pay more, "−1.00" to get less, or "Best". */
+  gaps: string[];
   /** The total column's head and what it is for: "for US$200.00". */
   head: { label: string; for: string };
 }
@@ -83,6 +85,20 @@ function labels(side: Side, unit: Unit): { total: string; currency: string } {
     return { total: side === "buy" ? "You pay" : "You get", currency: "S/" };
   }
   return { total: side === "buy" ? "You get" : "You sell", currency: "US$" };
+}
+
+/** `received` is whether the figures are money the person gets, so less of it is worse. */
+function gapsOf(
+  values: number[],
+  received: boolean,
+  format: (gap: number) => string,
+): string[] {
+  const best = values[0] ?? 0;
+  const none = format(0);
+  return values.map((value) => {
+    const gap = format(Math.abs(value - best));
+    return gap === none ? "Best" : `${received ? "−" : "+"}${gap}`;
+  });
 }
 
 /**
@@ -109,6 +125,11 @@ export function answer(
           ? ""
           : HINTS[reading.kind],
       totals: rows.map(() => ""),
+      gaps: gapsOf(
+        rows.map((row) => row.rate),
+        side === "sell",
+        formatPrice,
+      ),
       head,
     };
   }
@@ -140,6 +161,7 @@ export function answer(
     figure: money(top),
     note,
     totals: cents.map(money),
+    gaps: gapsOf(cents, received, money),
     head,
   };
 }

@@ -45,7 +45,6 @@
   --bg: light-dark(oklch(1 0 0), oklch(0.171 0 0));
   --bg-subtle: light-dark(oklch(0.979 0.001 286.375), oklch(0.198 0 0));
   --bg-muted: light-dark(oklch(0.955 0.001 286.76), oklch(0.236 0 0));
-  --bg-strong: light-dark(oklch(0.94 0.002 287.29), oklch(0.266 0 0));
 
   --fg: light-dark(#282a30, #f7f8f8);
   --fg-secondary: light-dark(#3c4149, #d0d6e0);
@@ -56,7 +55,12 @@
   --border-control: light-dark(oklch(0.62 0 0), oklch(0.52 0 0));
 
   --accent: light-dark(oklch(0.5 0.16 247.27), oklch(0.787 0.128 230.318));
-  --accent-soft: light-dark(oklch(0.96 0.025 247), oklch(0.246 0.025 247));
+
+  /* The coloured field at the top of a page: blue to buy dollars, green to sell them. */
+  --band-buy: light-dark(oklch(0.43 0.19 262), oklch(0.33 0.14 262));
+  --band-sell: light-dark(oklch(0.42 0.1 160), oklch(0.32 0.075 160));
+  --band-fg: oklch(0.99 0 0);
+  --band-muted: oklch(0.88 0.02 250);
 
   --positive: light-dark(oklch(0.5 0.14 146.7), oklch(0.76 0.17 147));
   --warn: light-dark(oklch(0.5 0.106 73.5), oklch(0.825 0.169 90));
@@ -67,7 +71,6 @@
   /* The chart's "you get" line needs 3:1 contrast on both backgrounds. */
   --chart-buy: #27a644;
 
-  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.04);
   --shadow-selected: 0 1px 2px rgb(0 0 0 / 0.08);
 
   --space-1: 0.25rem;

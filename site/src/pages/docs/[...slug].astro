@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 
 import Base from "../../layouts/Base.astro";
 import { DOCS_NAV, LIBRARY_SLUGS } from "../../lib/docs.ts";
+import "../../styles/docs.css";
 
 export async function getStaticPaths() {
   const library = (await getCollection("library")).map((entry) => ({

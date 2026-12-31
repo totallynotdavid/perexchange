@@ -1,5 +1,7 @@
 ---
+import Band from "../components/Band.astro";
 import ChartBlock from "../components/ChartBlock.astro";
+import SideSwitch from "../components/SideSwitch.astro";
 import Unavailable from "../components/Unavailable.astro";
 import Base from "../layouts/Base.astro";
 import { formatDay } from "../lib/format.ts";
@@ -49,48 +51,48 @@ function waiting(points: { t: number }[]): string {
   title="Best dollar rate over time in Peru | perexchange"
   description="How the best rate to buy or sell US dollars with Peruvian exchange houses has moved."
   section="history"
+  banded
 >
-  <h1 class="page-title">Best rate history</h1>
-
-  {latest === null && <Unavailable />}
-
-  {latest !== null && history === null && (
-    <section class="state error" role="alert">
-      <h2>The history is not available right now</h2>
-      <a class="button" href="">
-        Try again
-      </a>
-    </section>
-  )}
-
-  {history !== null && (
-    <div class="sided">
-      <div class="segmented" role="radiogroup" aria-label="I want to">
-        <input type="radio" name="side" id="side-buy" value="buy" checked />
-        <label for="side-buy">I want to buy US$</label>
-        <input type="radio" name="side" id="side-sell" value="sell" />
-        <label for="side-sell">I want to sell US$</label>
+  <div class="sided">
+    <Band>
+      <div class="container opening">
+        <h1>Best rate history</h1>
+        {history !== null && <SideSwitch />}
       </div>
+    </Band>
 
-      {charts.map(({ side, title, series, points, end }) => (
-        <section data-side={side} aria-labelledby={`history-${side}`}>
-          <h2 id={`history-${side}`}>{title}</h2>
-          {end !== null ? (
-            <ChartBlock
-              series={[{ id: side, label: series.label, kind: series.kind, points }]}
-              end={end}
-              subject={`${series.label}, in soles`}
-              name={side}
-              ranges={BEST_RANGES}
-              initial="7d"
-            />
-          ) : (
-            <p class="empty">{waiting(points)}</p>
-          )}
+    <div class="container page-body">
+      {latest === null && <Unavailable />}
+
+      {latest !== null && history === null && (
+        <section class="state error" role="alert">
+          <h2>The history is not available right now</h2>
+          <a class="button" href="">
+            Try again
+          </a>
         </section>
-      ))}
+      )}
+
+      {history !== null &&
+        charts.map(({ side, title, series, points, end }) => (
+          <section class="chart" data-side={side} aria-labelledby={`history-${side}`}>
+            <h2 id={`history-${side}`}>{title}</h2>
+            {end !== null ? (
+              <ChartBlock
+                series={[{ id: side, label: series.label, kind: series.kind, points }]}
+                end={end}
+                subject={`${series.label}, in soles`}
+                name={side}
+                ranges={BEST_RANGES}
+                initial="7d"
+              />
+            ) : (
+              <p class="empty">{waiting(points)}</p>
+            )}
+          </section>
+        ))}
     </div>
-  )}
+  </div>
 
   <script>
     import { bindSide, storageOf } from "../lib/choices.ts";
@@ -98,3 +100,24 @@ function waiting(points: { t: number }[]): string {
     bindSide(document, storageOf(document));
   </script>
 </Base>
+
+<style>
+  .opening {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .chart h2 {
+    margin-bottom: var(--space-6);
+  }
+</style>

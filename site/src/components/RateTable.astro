@@ -2,13 +2,14 @@
 import Age from "./Age.astro";
 import { formatPrice } from "../lib/format.ts";
 import { houseLink, quoteHouse } from "../lib/houses.ts";
-import { gapToBest, isOld, minutesSince, rateFor } from "../lib/market.ts";
+import { isOld, minutesSince, rateFor } from "../lib/market.ts";
 import type { Side } from "../lib/market.ts";
 import type { Quote } from "../lib/data.ts";
 
 interface Props {
   quotes: Quote[];
-  best: Quote;
+  /** How far each quote is from the best one, in the order of the quotes. */
+  gaps: string[];
   side: Side;
   now: number;
   /** When the rates were fetched. A rate is late when it is old next to this. */
@@ -16,7 +17,7 @@ interface Props {
   caption: string;
 }
 
-const { quotes, best, side, now, fetchedAt, caption } = Astro.props;
+const { quotes, gaps, side, now, fetchedAt, caption } = Astro.props;
 ---
 
 <table class="rates">
@@ -24,12 +25,15 @@ const { quotes, best, side, now, fetchedAt, caption } = Astro.props;
   <thead>
     <tr>
       <th scope="col">House</th>
-      <th scope="col" class="num">
+      <th scope="col" class="num rate-col">
         Rate per US$1
       </th>
       <th scope="col" class="num total-col">
         <span data-head="label">{side === "buy" ? "You pay" : "You get"}</span>
         <small data-head="for"></small>
+      </th>
+      <th scope="col" class="num gap-col">
+        Against the best
       </th>
       <th scope="col" class="details-col">
         <span class="visually-hidden">Details</span>
@@ -41,15 +45,8 @@ const { quotes, best, side, now, fetchedAt, caption } = Astro.props;
       const link = houseLink(quote);
       const late = isOld(minutesSince(quote.timestamp, fetchedAt));
       return (
-        <tr
-          class:list={["rate-row", { best: quote.id === best.id }]}
-          data-rate={rateFor(quote, side)}
-          data-house={quoteHouse(quote)}
-        >
+        <tr data-rate={rateFor(quote, side)} data-house={quoteHouse(quote)}>
           <th scope="row">
-            <span class="rank" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
             <a
               href={link.href}
               target={link.external ? "_blank" : undefined}
@@ -64,8 +61,11 @@ const { quotes, best, side, now, fetchedAt, caption } = Astro.props;
               </span>
             )}
           </th>
-          <td class="num price">{formatPrice(rateFor(quote, side))}</td>
-          <td class:list={["num", "total-col", "total", { best: gapToBest(quote, best, side) === 0 }]} data-total />
+          <td class="num rate-col price">{formatPrice(rateFor(quote, side))}</td>
+          <td class="num total-col" data-total />
+          <td class:list={["num", "gap-col", { best: gaps[index] === "Best" }]} data-gap>
+            {gaps[index]}
+          </td>
           <td class="details-col">
             <a href={`/house/${quote.id}/`}>
               Details<span class="visually-hidden"> of {quoteHouse(quote)}</span>
@@ -76,3 +76,183 @@ const { quotes, best, side, now, fetchedAt, caption } = Astro.props;
     })}
   </tbody>
 </table>
+
+<style>
+  .rates {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--space-3) 0 var(--space-3) var(--space-6);
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: right;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+
+  th:first-child {
+    padding-left: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  thead th {
+    padding-top: 0;
+    color: var(--fg-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    vertical-align: bottom;
+  }
+
+  thead small {
+    display: block;
+    font-size: inherit;
+  }
+
+  tbody tr {
+    position: relative;
+  }
+
+  tbody th {
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.75rem;
+  }
+
+  tbody td {
+    font-size: 1.0625rem;
+  }
+
+  tbody th a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  /* The house link covers its row. The details link sits above it. */
+  tbody th a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  tbody th a:focus-visible {
+    outline: none;
+  }
+
+  tbody th a:focus-visible::after {
+    outline: var(--focus-width) solid var(--accent);
+    outline-offset: calc(-1 * var(--focus-width));
+  }
+
+  .late {
+    display: block;
+    color: var(--fg-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.25rem;
+  }
+
+  .total-col {
+    font-weight: 500;
+  }
+
+  td.gap-col {
+    color: var(--fg-muted);
+  }
+
+  td.gap-col.best {
+    color: var(--positive);
+    font-weight: 500;
+  }
+
+  :global(.board:not([data-reading="ok"])) .total-col {
+    display: none;
+  }
+
+  .details-col a {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding-block: var(--space-2);
+    margin-block: calc(-1 * var(--space-2));
+    color: var(--fg-muted);
+    font-size: 0.875rem;
+  }
+
+  .details-col a:hover {
+    color: var(--fg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    tbody tr:hover th > a {
+      text-decoration: underline;
+    }
+
+    tbody tr:hover .details-col a:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* A phone has room for a name and one figure, so the figures stack at the right. */
+  @media (max-width: 40rem) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      column-gap: var(--space-4);
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0;
+      border: 0;
+    }
+
+    tbody th {
+      grid-area: 1 / 1 / 3 / 2;
+    }
+
+    tbody .rate-col {
+      grid-area: 1 / 2;
+      font-weight: 500;
+    }
+
+    tbody .gap-col {
+      grid-area: 2 / 2;
+      font-size: 0.875rem;
+    }
+
+    tbody .total-col {
+      grid-area: 1 / 2;
+    }
+
+    /* The total takes the rate's place once there is an amount. */
+    :global(.board[data-reading="ok"]) tbody .rate-col {
+      display: none;
+    }
+
+    .details-col {
+      grid-area: 1 / 3 / 3 / 4;
+      align-self: center;
+    }
+
+    .details-col a {
+      padding-block: var(--space-3);
+      margin-block: 0;
+    }
+  }
+</style>

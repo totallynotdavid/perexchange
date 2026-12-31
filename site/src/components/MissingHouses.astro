@@ -1,0 +1,71 @@
+---
+import type { MissingHouse } from "../lib/market.ts";
+
+interface Props {
+  houses: MissingHouse[];
+  open: boolean;
+}
+
+const { houses, open } = Astro.props;
+---
+
+<details class="missing" open={open}>
+  <summary>
+    {houses.length}
+    {houses.length === 1 ? "house is" : "houses are"} not compared
+  </summary>
+  <ul>
+    {houses.map((house) => (
+      <li>
+        <strong>{house.name}</strong>: {house.why}
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .missing {
+    margin-top: var(--space-6);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--fg-secondary);
+    cursor: pointer;
+    font-size: 0.9375rem;
+  }
+
+  /* A flex summary loses the browser's marker, so draw the marker with borders. */
+  summary::before {
+    content: "";
+    flex: none;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    margin: 0 0.75rem 0 0.25rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .missing[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+    list-style: none;
+  }
+
+  strong {
+    color: var(--fg);
+    font-weight: 500;
+  }
+</style>

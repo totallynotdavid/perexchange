@@ -90,6 +90,10 @@ export function bindBoard(doc: Document): void {
       setText(part("label"), view.label);
       setText(part("currency"), view.currency);
       setText(part("figure"), view.figure);
+      panel.hero.style.setProperty(
+        "--characters",
+        String(view.currency.length + view.figure.length),
+      );
       setText(part("note"), view.note);
 
       const results = board.querySelector(
@@ -104,6 +108,7 @@ export function bindBoard(doc: Document): void {
       }
       panel.rows.forEach((row, i) => {
         setText(query(row, "[data-total]"), view.totals[i] ?? "");
+        setText(query(row, "[data-gap]"), view.gaps[i] ?? "");
       });
     }
   };

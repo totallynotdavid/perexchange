@@ -74,8 +74,13 @@ const TEXT: [string, string][] = [
   ["fg-muted", "bg-muted"],
   ["accent", "bg"],
   ["accent", "bg-subtle"],
-  // The button that leads to a house is the page background on the accent.
+  // Selected text is the page background on the accent.
   ["bg", "accent"],
+  // The button that leads to a house swaps the first pair of each band.
+  ["band-fg", "band-buy"],
+  ["band-muted", "band-buy"],
+  ["band-fg", "band-sell"],
+  ["band-muted", "band-sell"],
   ["warn", "bg"],
   ["warn", "bg-muted"],
   ["warn", "bg-subtle"],

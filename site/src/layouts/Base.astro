@@ -2,15 +2,17 @@
 import sansUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import monoUrl from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
 
-import "../styles/site.css";
+import "../styles/base.css";
 
 interface Props {
   title: string;
   description: string;
   section?: "rates" | "history" | "docs";
+  /** The page opens with a `Band`, so the header takes its colour and the page lays out its own width. */
+  banded?: boolean;
 }
 
-const { title, description, section } = Astro.props;
+const { title, description, section, banded = false } = Astro.props;
 const nav = [
   { href: "/", label: "Rates", section: "rates" },
   { href: "/history/", label: "History", section: "history" },
@@ -35,8 +37,8 @@ const nav = [
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    <header class="site-header">
-      <div class="container">
+    <header class:list={["site-header", { banded }]}>
+      <div class="container bar">
         <a class="brand" href="/">
           <img src="/favicon.svg" alt="" width="24" height="24" />
           perexchange
@@ -53,7 +55,7 @@ const nav = [
         </nav>
       </div>
     </header>
-    <main id="main" class="container">
+    <main id="main" class:list={{ "container page-body": !banded }}>
       <slot />
     </main>
     <footer class="site-footer">
@@ -70,3 +72,154 @@ const nav = [
     </script>
   </body>
 </html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-2);
+    top: -4rem;
+    z-index: 30;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+
+  .skip-link:focus {
+    top: var(--space-2);
+  }
+
+  .site-header {
+    --ink: var(--fg);
+    --ink-quiet: var(--fg-muted);
+
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    color: var(--ink);
+    transition: background-color 240ms var(--ease);
+  }
+
+  .site-header.banded {
+    --ink: var(--band-fg);
+    --ink-quiet: var(--band-muted);
+
+    background: var(--band);
+  }
+
+  .site-header.banded :focus-visible {
+    outline-color: var(--band-fg);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-height);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: inherit;
+    font: 600 0.9375rem/1.25rem var(--font-mono);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .brand img {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .site-nav {
+    display: flex;
+    gap: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--ink-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"] {
+    color: var(--ink);
+  }
+
+  .site-nav a[aria-current="page"] {
+    text-decoration-line: underline;
+  }
+
+  /* While the server answers a click, a bar crosses the header's lower edge. The delay keeps a
+     fast answer from flashing it. */
+  :global(html[data-pending]) {
+    cursor: progress;
+  }
+
+  :global(html[data-pending]) .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--progress-height);
+    background: linear-gradient(90deg, transparent, var(--ink) 50%, transparent) 0 0 / 40% 100% no-repeat;
+    opacity: 0;
+    animation:
+      progress-show 0s var(--progress-delay) forwards,
+      progress-run 1.2s var(--progress-delay) var(--ease) infinite;
+  }
+
+  /* A still bar says the same thing as a moving one. */
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-pending]) .site-header::after {
+      background: var(--ink);
+      animation: progress-show 0s var(--progress-delay) forwards;
+    }
+  }
+
+  @keyframes progress-show {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes progress-run {
+    from {
+      background-position: -40% 0;
+    }
+
+    to {
+      background-position: 140% 0;
+    }
+  }
+
+  .site-footer {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--border-subtle);
+    color: var(--fg-muted);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  @media (max-width: 40rem) {
+    .site-nav a:last-child {
+      display: none;
+    }
+  }
+</style>

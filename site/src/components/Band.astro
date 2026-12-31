@@ -1,0 +1,43 @@
+---
+/** The coloured field at the top of a page. The header above it takes the same colour. */
+---
+
+<div class="band">
+  <slot />
+</div>
+
+<style>
+  .band {
+    overflow: hidden;
+    background: var(--band);
+    color: var(--band-fg);
+    transition: background-color 240ms var(--ease);
+  }
+
+  .band :global(:focus-visible) {
+    outline-color: var(--band-fg);
+  }
+
+  .band ::selection {
+    background: var(--band-fg);
+    color: var(--band);
+  }
+
+  .band :global(.segmented) {
+    background: color-mix(in oklab, black 26%, var(--band));
+  }
+
+  .band :global(.segmented:has(input:focus-visible)) {
+    outline-color: var(--band-fg);
+  }
+
+  .band :global(.segmented label) {
+    min-height: 2.75rem;
+    color: var(--band-fg);
+  }
+
+  .band :global(.segmented input:checked + label) {
+    background: var(--band-fg);
+    color: var(--band);
+  }
+</style>
