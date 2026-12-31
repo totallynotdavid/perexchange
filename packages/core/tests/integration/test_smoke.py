@@ -16,20 +16,13 @@ DIRECT_SOURCES = [
 ]
 
 
-async def fetch_live(source, source_name):
-    async with httpx.AsyncClient() as client:
-        try:
-            return await source.fetcher(
-                client, timeout=10.0, max_attempts=3, retry_delay=1.0
-            )
-        except Exception as error:  # ruff: ignore[blind-except]
-            pytest.fail(f"{source_name} failed: {error}")
-
-
 @pytest.mark.integration
 @pytest.mark.parametrize(("source_name", "source"), DIRECT_SOURCES)
 async def test_scraper_returns_valid_data(source_name, source):
-    rates = await fetch_live(source, source_name)
+    async with httpx.AsyncClient() as client:
+        rates = await source.fetcher(
+            client, timeout=10.0, max_attempts=3, retry_delay=1.0
+        )
 
     assert len(rates) > 0, f"{source_name} returned no rates"
     assert any(source_name in rate.name for rate in rates)
