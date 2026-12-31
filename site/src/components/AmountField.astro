@@ -1,0 +1,94 @@
+---
+/** Hidden until `lib/calculator.ts` binds it, because it cannot work without a script. */
+---
+
+<div class="amount" hidden>
+  <label for="amount" class="visually-hidden" data-label>
+    Amount to buy
+  </label>
+  <div class="field">
+    <button type="button" class="unit" data-unit>
+      <span data-unit-text>US$</span>
+      <span class="visually-hidden" data-unit-hint>
+        , change to soles
+      </span>
+      <svg class="swap" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 6h9l-2.5-2.5M13 10H4l2.5 2.5"></path>
+      </svg>
+    </button>
+    <input type="text" id="amount" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Amount" />
+  </div>
+</div>
+
+<style>
+  .field {
+    display: flex;
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+
+  .field:has(input:focus-visible) {
+    outline: var(--focus-width) solid var(--band-fg);
+    outline-offset: var(--focus-offset);
+  }
+
+  .field:has(input[aria-invalid="true"]) {
+    box-shadow: inset 0 0 0 2px var(--danger);
+  }
+
+  .unit {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 5rem;
+    padding: 0 var(--space-3) 0 var(--space-4);
+    border: 0;
+    border-right: 1px solid var(--border);
+    border-radius: var(--radius) 0 0 var(--radius);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    font: 500 1.0625rem/1.5rem var(--font-sans);
+    transition: background-color var(--duration) var(--ease);
+  }
+
+  .unit:hover {
+    background: var(--bg-muted);
+  }
+
+  .unit:focus-visible {
+    outline-offset: calc(-1 * var(--focus-width));
+  }
+
+  .swap {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: var(--fg-muted);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: 0 var(--space-4);
+    border: 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: transparent;
+    color: var(--fg);
+    font: 500 1.375rem/1.75rem var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  input::placeholder {
+    font-weight: 400;
+  }
+</style>

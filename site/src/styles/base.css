@@ -1,0 +1,274 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --control-height: 2.25rem;
+  }
+}
+
+/* The footer sits at the bottom of the window on a short page. */
+body {
+  --band: var(--band-buy);
+
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1rem/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* The header takes the band's colour too, so the choice is read from the body. */
+body:has(#side-sell:checked) {
+  --band: var(--band-sell);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* A page's part below its band, or a page without one. */
+.page-body {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+time.old {
+  color: var(--warn);
+  font-weight: 500;
+}
+
+/* The one filled button on a page: it leads to a house. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding-inline: var(--space-6);
+  border-radius: var(--radius);
+  background: var(--band-fg);
+  color: var(--band);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.cta:active {
+  background: var(--band-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: var(--band-muted);
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.button:hover {
+  background: var(--bg-muted);
+}
+
+.segmented {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 2px;
+  /* Keep the track curves concentric with the item curves. */
+  border-radius: 10px;
+  background: var(--bg-muted);
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The radios are invisible, so the track carries the focus ring for them. */
+.segmented:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+.segmented label {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: 0 clamp(0.75rem, 3vw, 1.25rem);
+  border-radius: var(--radius);
+  color: var(--fg-secondary);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.segmented label:hover {
+  color: var(--fg);
+}
+
+.segmented input:checked + label {
+  background: var(--bg);
+  box-shadow: var(--shadow-selected);
+  color: var(--fg);
+}
+
+/* Shows the parts of the chosen side, with no script. */
+.sided [data-side] {
+  display: none;
+}
+
+.sided:has(#side-buy:checked) [data-side="buy"],
+.sided:has(#side-sell:checked) [data-side="sell"] {
+  display: block;
+}
+
+.empty,
+.state {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  color: var(--fg-secondary);
+}
+
+.empty {
+  margin: 0;
+}
+
+.state {
+  max-width: 36rem;
+}
+
+.state :is(h1, h2, h3) {
+  margin: 0 0 var(--space-2);
+  color: var(--fg);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.state p {
+  margin: 0 0 var(--space-4);
+}
+
+.state :last-child {
+  margin-bottom: 0;
+}
+
+.state p:has(.button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.state.error {
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+}
+
+.state.error :is(h1, h2, h3) {
+  color: var(--danger);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

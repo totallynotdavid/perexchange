@@ -157,18 +157,24 @@ export function houseSeries(snapshots: Snapshot[], id: string): HousePoint[] {
 
 export const MIN_CHART_MS = 2 * 24 * 60 * MINUTE;
 
+export interface MarketMoment {
+  t: number;
+  /** Every house's rate at that moment, best first. Never empty. */
+  rates: number[];
+}
+
 /**
- * The best rate on one side at each snapshot: the lowest sell rate for someone buying
- * dollars, the highest buy rate for someone selling them, over the base rates of houses
- * with a current quote, as `rank` does. A history line keeps no source, so a special
- * rate is told by its id: a house's `sources` or base id in the line, a hyphen, a suffix.
+ * The rates on one side at each snapshot, over the base rates of houses with a current
+ * quote, as `rank` does. A history line keeps no source, so a special rate is told by its
+ * id: a house's `sources` or base id in the line, a hyphen, a suffix.
  */
-export function bestSeries(
+export function marketOver(
   snapshots: Snapshot[],
   side: Side,
   sources: ReadonlySet<string>,
-): { t: number; v: number }[] {
-  const points: { t: number; v: number }[] = [];
+): MarketMoment[] {
+  const sign = side === "buy" ? 1 : -1;
+  const moments: MarketMoment[] = [];
   for (const snapshot of snapshots) {
     const isSpecial = (id: string) => {
       for (let at = id.indexOf("-"); at > 0; at = id.indexOf("-", at + 1)) {
@@ -184,13 +190,26 @@ export function bestSeries(
         ([id, price]) =>
           !isSpecial(id) && price.ageMinutes <= DEAD_AFTER_MINUTES,
       )
-      .map(([, price]) => (side === "buy" ? price.sell : price.buy));
+      .map(([, price]) => (side === "buy" ? price.sell : price.buy))
+      .sort((a, b) => sign * (a - b));
     if (rates.length > 0) {
-      points.push({
-        t: snapshot.t,
-        v: side === "buy" ? Math.min(...rates) : Math.max(...rates),
-      });
+      moments.push({ t: snapshot.t, rates });
     }
   }
-  return points;
+  return moments;
+}
+
+/**
+ * The best rate on one side at each snapshot: the lowest sell rate for someone buying
+ * dollars, the highest buy rate for someone selling them.
+ */
+export function bestSeries(
+  snapshots: Snapshot[],
+  side: Side,
+  sources: ReadonlySet<string>,
+): { t: number; v: number }[] {
+  return marketOver(snapshots, side, sources).map(({ t, rates }) => ({
+    t,
+    v: rates[0] as number,
+  }));
 }

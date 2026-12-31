@@ -186,7 +186,7 @@ describe("the site built from a recorded snapshot", () => {
 
     expect(buy).not.toContain("<details");
     expect(
-      buy.match(/<tbody>[\s\S]*<\/tbody>/)?.[0].match(/<tr[ >]/g),
+      buy.match(/<tbody[ >][\s\S]*<\/tbody>/)?.[0].match(/<tr[ >]/g),
     ).toHaveLength(13);
   });
 
@@ -203,9 +203,9 @@ describe("the site built from a recorded snapshot", () => {
     const html = text(await page("house/cambiafx/index.html", complete));
 
     expect(html).toContain(
-      "To buy dollars, you pay S/ 3.4580 No. 2 of 13, S/ 0.0030 behind the best",
+      "To buy US$1, you pay S/ 3.4580 No. 2 of 13, S/ 0.0030 behind the best",
     );
-    expect(html).toContain("To sell dollars, you get S/ 3.4300");
+    expect(html).toContain("To sell US$1, you get S/ 3.4300");
   });
 
   it("has a page and a chart for each recorded house", async () => {
@@ -230,7 +230,7 @@ describe("the site built from a recorded snapshot", () => {
   it("puts the age of the rate before the button on a house page", async () => {
     const house = text(await page("house/cambiafx/index.html"));
 
-    expect(house).toMatch(/CambiaFX Rate from \d+ \w+ ago Go to CambiaFX/);
+    expect(house).toMatch(/CambiaFX Rate from \d+ \w+ ago .*Go to CambiaFX/);
     expect(house).not.toContain("All houses");
   });
 

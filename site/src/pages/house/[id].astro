@@ -33,6 +33,7 @@ const heading = !quote ? "Rates not available" : isVariant(quote) ? `${house}, $
   title={`${heading}: dollar rate | perexchange`}
   description={`What ${house} charges to buy US$1 and pays to sell it, with its recent history.`}
   section="rates"
+  banded={quote !== undefined}
 >
   {latest === null || quote === undefined ? (
     <Unavailable level="h1" />

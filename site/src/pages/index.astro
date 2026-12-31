@@ -1,12 +1,17 @@
 ---
-import Age from "../components/Age.astro";
+import AmountField from "../components/AmountField.astro";
+import Answer from "../components/Answer.astro";
+import Band from "../components/Band.astro";
+import MarketEngraving from "../components/MarketEngraving.astro";
+import MissingHouses from "../components/MissingHouses.astro";
 import RateTable from "../components/RateTable.astro";
+import SideSwitch from "../components/SideSwitch.astro";
 import Unavailable from "../components/Unavailable.astro";
 import Base from "../layouts/Base.astro";
 import { answer } from "../lib/amount.ts";
 import { loadLatest } from "../lib/load.ts";
-import { houseLink, quoteHouse } from "../lib/houses.ts";
-import { isOld, minutesSince, missingHouses, rank, rateFor } from "../lib/market.ts";
+import { quoteHouse } from "../lib/houses.ts";
+import { missingHouses, rank, rateFor } from "../lib/market.ts";
 import type { Side } from "../lib/market.ts";
 
 export const prerender = false;
@@ -28,148 +33,76 @@ const sides: { side: Side; title: string; order: string }[] = [
   { side: "buy", title: "Cheapest place to buy dollars", order: "cheapest first" },
   { side: "sell", title: "Best place to sell dollars", order: "highest payout first" },
 ];
-const panels = latest
-  ? sides.map((one) => {
-      const ranked = rank(latest.rates, one.side, latest.generated_at);
-      const view = answer(
-        one.side,
-        "usd",
-        { kind: "empty" },
-        ranked.map((quote) => ({ rate: rateFor(quote, one.side), house: quoteHouse(quote) })),
-      );
-      return { ...one, ranked, best: ranked[0], view };
-    })
-  : [];
+const panels = (latest === null ? [] : sides).flatMap((one) => {
+  const ranked = latest === null ? [] : rank(latest.rates, one.side, latest.generated_at);
+  const best = ranked[0];
+  if (best === undefined) {
+    return [];
+  }
+  const rows = ranked.map((quote) => ({ rate: rateFor(quote, one.side), house: quoteHouse(quote) }));
+  return [{ ...one, ranked, best, view: answer(one.side, "usd", { kind: "empty" }, rows) }];
+});
 
-const anyRate = panels.some((panel) => panel.best !== undefined);
+const anyRate = panels.length > 0;
 const missing = latest ? missingHouses(latest.rates, latest.failures, latest.generated_at) : [];
+const sources = new Set((latest?.rates ?? []).map((quote) => quote.source));
 ---
 
 <Base
   title="Dollar rates in Peru: who pays the most, who charges the least | perexchange"
   description="The best current rate to buy or sell US dollars with Peruvian exchange houses, and how recent it is."
   section="rates"
+  banded={anyRate}
 >
-  <h1 class="page-title">Dollar rates in Peru</h1>
+  {!anyRate && <h1>Dollar rates in Peru</h1>}
 
-  {latest === null && <Unavailable />}
+  {latest === null && (
+    <div class="notice">
+      <Unavailable />
+    </div>
+  )}
 
-  {latest !== null && (
+  {latest !== null && !anyRate && (
+    <div class="notice">
+      <p class="empty">No house has a current rate. See the houses we could not read below.</p>
+      {missing.length > 0 && <MissingHouses houses={missing} open />}
+    </div>
+  )}
+
+  {latest !== null && anyRate && (
     <div class="board sided" data-reading="empty">
-      {!anyRate && <p class="empty">No house has a current rate. See the houses we could not read below.</p>}
-
-      {anyRate && (
-        <div class="layout">
-          <div class="composer">
-            <div class="segmented" role="radiogroup" aria-label="I want to">
-              <input type="radio" name="side" id="side-buy" value="buy" checked />
-              <label for="side-buy">I want to buy US$</label>
-              <input type="radio" name="side" id="side-sell" value="sell" />
-              <label for="side-sell">I want to sell US$</label>
-            </div>
-
-            <div class="amount" hidden>
-              <label for="amount" class="visually-hidden" data-label>
-                Amount to buy
-              </label>
-              <div class="field">
-                <button type="button" class="unit" data-unit>
-                  <span data-unit-text>US$</span>
-                  <span class="visually-hidden" data-unit-hint>
-                    , change to soles
-                  </span>
-                  <svg class="swap" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 6h9l-2.5-2.5M13 10H4l2.5 2.5" />
-                  </svg>
-                </button>
-                <input
-                  type="text"
-                  id="amount"
-                  inputmode="decimal"
-                  autocomplete="off"
-                  enterkeyhint="done"
-                  placeholder="Amount"
-                />
-              </div>
-            </div>
-
-            {panels.map(({ side, title, best, view }) =>
-              best === undefined ? null : (
-                <section class="hero" data-side={side} aria-labelledby={`title-${side}`}>
-                  <h2 id={`title-${side}`} class="visually-hidden">
-                    {title}
-                  </h2>
-                  <output class="answer" for="amount">
-                    <span class="answer-label" data-part="label">
-                      {view.label}
-                    </span>
-                    <span class="answer-figure num">
-                      <span class="unit" data-part="currency">
-                        {view.currency}
-                      </span>
-                      <span data-part="figure">{view.figure}</span>
-                    </span>
-                    <span class="answer-house">at {quoteHouse(best)}</span>
-                    <span class="answer-note" data-part="note">
-                      {view.note}
-                    </span>
-                  </output>
-                  <a
-                    class="cta"
-                    href={houseLink(best).href}
-                    target={houseLink(best).external ? "_blank" : undefined}
-                    rel={houseLink(best).external ? "noopener noreferrer" : undefined}
-                  >
-                    {houseLink(best).external ? "Go to" : "See"} {quoteHouse(best)}
-                    {houseLink(best).external && <span class="visually-hidden">, opens its website</span>}
-                  </a>
-                  <p class="rate-age">
-                    Rate from <Age at={best.timestamp} now={now} />
-                  </p>
-                  <p class="rate-advice" data-since={best.timestamp} hidden={!isOld(minutesSince(best.timestamp, now))}>
-                    Check it with the house before you go.
-                  </p>
-                </section>
-              ),
-            )}
+      <Band>
+        <div class="container opening">
+          <div class="controls">
+            <h1>Dollar rates in Peru</h1>
+            <SideSwitch />
+            <AmountField />
           </div>
-
-          <div class="results-column">
-            {panels.map(({ side, order, ranked, best }) =>
-              best === undefined ? null : (
-                <section class="results" data-side={side} aria-labelledby={`houses-${side}`}>
-                  <h2 id={`houses-${side}`} class="visually-hidden">
-                    {houseCount(ranked.length)}, {order}
-                  </h2>
-                  <RateTable
-                    quotes={ranked}
-                    best={best}
-                    side={side}
-                    now={now}
-                    fetchedAt={latest.generated_at}
-                    caption={`Houses by ${side === "buy" ? "what you pay" : "what you get"} for US$1, best first`}
-                  />
-                </section>
-              ),
-            )}
-          </div>
+          {panels.map(({ side, title, best, view }) => (
+            <Answer side={side} title={title} best={best} view={view} now={now} />
+          ))}
         </div>
-      )}
+        <MarketEngraving sources={sources} />
+      </Band>
 
-      {missing.length > 0 && (
-        <details class="missing" open={!anyRate}>
-          <summary>
-            {missing.length} {missing.length === 1 ? "house is" : "houses are"} not compared
-          </summary>
-          <ul>
-            {missing.map((house) => (
-              <li>
-                <strong>{house.name}</strong>: {house.why}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <div class="container page-body houses">
+        {panels.map(({ side, order, ranked, view }) => (
+          <section class="results" data-side={side} aria-labelledby={`houses-${side}`}>
+            <h2 id={`houses-${side}`}>
+              {houseCount(ranked.length)}, {order}
+            </h2>
+            <RateTable
+              quotes={ranked}
+              gaps={view.gaps}
+              side={side}
+              now={now}
+              fetchedAt={latest.generated_at}
+              caption={`Houses by ${side === "buy" ? "what you pay" : "what you get"} for US$1, best first`}
+            />
+          </section>
+        ))}
+        {missing.length > 0 && <MissingHouses houses={missing} open={false} />}
+      </div>
     </div>
   )}
 
@@ -179,3 +112,79 @@ const missing = latest ? missingHouses(latest.rates, latest.failures, latest.gen
     bindBoard(document);
   </script>
 </Base>
+
+<style>
+  .notice {
+    margin-top: var(--space-6);
+  }
+
+  .opening {
+    padding-block: clamp(1rem, 2.5vw, 2rem) var(--space-6);
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .controls h1 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .results h2 {
+    margin-bottom: var(--space-6);
+  }
+
+  @media (max-width: 47.99rem) {
+    .controls :global(.side-switch) {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .controls {
+      grid-template-columns: auto minmax(16rem, 1fr);
+      align-items: center;
+    }
+
+    .controls h1 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .controls {
+      grid-template-columns: 1fr auto 20rem;
+    }
+
+    .controls h1 {
+      grid-column: auto;
+    }
+  }
+
+  /* The heading stays beside the long table, so its order stays readable while it scrolls. */
+  @media (min-width: 62rem) {
+    .results:global([data-side]) {
+      grid-template-columns: 20rem minmax(0, 1fr);
+      gap: var(--space-12);
+    }
+
+    :global(.sided:has(#side-buy:checked)) .results[data-side="buy"],
+    :global(.sided:has(#side-sell:checked)) .results[data-side="sell"] {
+      display: grid;
+    }
+
+    .results h2 {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-6));
+      align-self: start;
+    }
+
+    .houses > :global(.missing) {
+      margin-left: calc(20rem + var(--space-12));
+    }
+  }
+</style>
