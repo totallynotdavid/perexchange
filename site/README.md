@@ -51,9 +51,10 @@ Run these from the repository root.
 not read them. Prettier moves spaces around inline tags, so the build test
 checks that the spaces in the rendered text survive.
 
-The site reads the published `data` branch. `dev` and `preview` read `site/data`
-instead, which is ignored by git. `mise run data:site` fills it. Set
-`PEREXCHANGE_DATA` to read another directory, relative to `site/`.
+The site reads the published `data` branch, in `dev` and `preview` too. To work
+from a local copy, run `mise run data:site`, which fills `site/data`, and start
+the site with `PEREXCHANGE_DATA=data`. Git ignores that directory. The path is
+relative to `site/`.
 
 The tests cover the data path. `tests/contract.test.ts` runs the real Python
 tool on a few made-up quotes and reads its output with the loaders the site
