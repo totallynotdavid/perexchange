@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "PEREXCHANGE_DATA=data astro dev",
+    "dev": "astro dev",
     "build": "astro build",
-    "preview": "PEREXCHANGE_DATA=data astro preview"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
