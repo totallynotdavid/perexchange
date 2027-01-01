@@ -115,7 +115,7 @@ time.old {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
+  min-height: var(--control-height-large);
   padding-inline: var(--space-6);
   border-radius: var(--radius);
   background: var(--band-fg);
@@ -157,14 +157,18 @@ time.old {
   background: var(--bg-muted);
 }
 
+/* The track is as tall and as round as any other control, and its items follow its curve. */
 .segmented {
+  --track-height: var(--control-height);
+  --track-padding: 2px;
+
   display: flex;
   width: fit-content;
   max-width: 100%;
-  gap: 2px;
-  padding: 2px;
-  /* Keep the track curves concentric with the item curves. */
-  border-radius: 10px;
+  min-height: var(--track-height);
+  gap: var(--track-padding);
+  padding: var(--track-padding);
+  border-radius: var(--radius);
   background: var(--bg-muted);
 }
 
@@ -185,9 +189,8 @@ time.old {
   flex: 1 1 auto;
   align-items: center;
   justify-content: center;
-  min-height: var(--control-height);
   padding: 0 clamp(0.75rem, 3vw, 1.25rem);
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) - var(--track-padding));
   color: var(--fg-secondary);
   cursor: pointer;
   font-size: 0.875rem;
@@ -213,6 +216,24 @@ time.old {
 .sided:has(#side-buy:checked) [data-side="buy"],
 .sided:has(#side-sell:checked) [data-side="sell"] {
   display: block;
+}
+
+/* Both sides take the same place, so choosing the other one moves nothing around it. */
+.stacked {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sided .stacked > [data-side] {
+  display: block;
+  grid-area: 1 / 1;
+  align-self: end;
+  visibility: hidden;
+}
+
+.sided:has(#side-buy:checked) .stacked > [data-side="buy"],
+.sided:has(#side-sell:checked) .stacked > [data-side="sell"] {
+  visibility: visible;
 }
 
 .empty,

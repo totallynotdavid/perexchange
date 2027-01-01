@@ -1,0 +1,173 @@
+---
+/**
+ * The figure that answers the page, as wide as its row, and the way to the house. The
+ * slot holds the lines under the figure.
+ */
+import Age from "./Age.astro";
+import type { Quote } from "../lib/data.ts";
+import { quoteHouse } from "../lib/houses.ts";
+import { isOld, minutesSince } from "../lib/market.ts";
+import type { Side } from "../lib/market.ts";
+
+interface Props {
+  side: Side;
+  title: string;
+  label: string;
+  currency: string;
+  figure: string;
+  quote: Quote;
+  /** Null when this page is the only place to send a visitor. */
+  link: { href: string; external: boolean } | null;
+  now: number;
+  /** The id of the field that changes the figure, if one does. */
+  answers?: string;
+}
+
+const { side, title, label, currency, figure, quote, link, now, answers } =
+  Astro.props;
+const Figure = answers === undefined ? "div" : "output";
+const characters = currency.length + figure.length;
+---
+
+<section
+  class="hero"
+  data-side={side}
+  aria-labelledby={`title-${side}`}
+  style={`--characters: ${characters}`}
+>
+  <div class="layout">
+    <h2 id={`title-${side}`} class="visually-hidden">
+      {title}
+    </h2>
+    <Figure class="answer" for={answers}>
+      <span class="label" data-part="label">
+        {label}
+      </span>
+      <span class="figure">
+        <span class="currency" data-part="currency">
+          {currency}
+        </span>
+        <span data-part="figure">{figure}</span>
+      </span>
+      <slot />
+    </Figure>
+    <div class="go">
+      {link !== null && (
+        <a
+          class="cta"
+          href={link.href}
+          target={link.external ? "_blank" : undefined}
+          rel={link.external ? "noopener noreferrer" : undefined}
+        >
+          {link.external ? "Go to" : "See"}
+          {quoteHouse(quote)}
+          {link.external && (
+            <span class="visually-hidden">, opens its website</span>
+          )}
+        </a>
+      )}
+      <p class="rate-age">
+        Rate from <Age at={quote.timestamp} now={now} />
+      </p>
+      <p
+        class="rate-advice"
+        data-since={quote.timestamp}
+        hidden={!isOld(minutesSince(quote.timestamp, now))}
+      >
+        Check it with the house before you go.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    container-type: inline-size;
+  }
+
+  .answer,
+  .label {
+    display: block;
+  }
+
+  .label {
+    color: var(--band-muted);
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  /* The figure fills the row at any length: a character is about 0.56 em wide. */
+  .figure {
+    --room: 100cqi;
+
+    display: flex;
+    align-items: baseline;
+    gap: 0.07em;
+    margin-left: -0.03em;
+    font-size: min(15rem, calc(var(--room) / (var(--characters) * 0.56)));
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .currency {
+    position: relative;
+    top: -0.82em;
+    font-size: 0.4em;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* The advice shows for an old rate only. Its line is kept, so nothing moves when the
+     other side's rate is a fresh one. */
+  .go {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    min-height: calc(
+      var(--control-height-large) + 2 * (1.25rem + var(--space-2))
+    );
+    margin-top: var(--space-4);
+  }
+
+  .rate-age,
+  .rate-advice {
+    margin: 0;
+    color: var(--band-muted);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  /* On the coloured field an old rate stands out by weight, because amber would not read. */
+  .rate-age :global(time.old),
+  .rate-advice {
+    color: var(--band-fg);
+    font-weight: 600;
+  }
+
+  @media (min-width: 40rem) {
+    .go {
+      max-width: 18rem;
+    }
+  }
+
+  /* The way to the house stands at the end of the figure's row. */
+  @container (min-width: 60rem) {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 18rem;
+      align-items: end;
+      gap: var(--space-8);
+    }
+
+    .figure {
+      --room: 100cqi - 20rem;
+    }
+
+    .go {
+      margin: 0;
+    }
+  }
+</style>

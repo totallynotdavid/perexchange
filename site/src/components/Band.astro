@@ -24,6 +24,8 @@
   }
 
   .band :global(.segmented) {
+    --track-height: var(--control-height-large);
+
     background: color-mix(in oklab, black 26%, var(--band));
   }
 
@@ -32,7 +34,6 @@
   }
 
   .band :global(.segmented label) {
-    min-height: 2.75rem;
     color: var(--band-fg);
   }
 

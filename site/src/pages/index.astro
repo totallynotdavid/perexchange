@@ -101,15 +101,17 @@ const sources = new Set((latest?.rates ?? []).map((quote) => quote.source));
             <SideSwitch />
             <AmountField />
           </div>
-          {panels.map(({ side, title, best, view }) => (
-            <Answer
-              side={side}
-              title={title}
-              best={best}
-              view={view}
-              now={now}
-            />
-          ))}
+          <div class="stacked">
+            {panels.map(({ side, title, best, view }) => (
+              <Answer
+                side={side}
+                title={title}
+                best={best}
+                view={view}
+                now={now}
+              />
+            ))}
+          </div>
         </div>
         <MarketEngraving sources={sources} />
       </Band>

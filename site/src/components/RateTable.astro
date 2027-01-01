@@ -15,9 +15,11 @@ interface Props {
   /** When the rates were fetched. A rate is late when it is old next to this. */
   fetchedAt: string;
   caption: string;
+  /** The id of the quote this page is about. Its row stands out and links nowhere. */
+  current?: string;
 }
 
-const { quotes, gaps, side, now, fetchedAt, caption } = Astro.props;
+const { quotes, gaps, side, now, fetchedAt, caption, current } = Astro.props;
 ---
 
 <table class="rates">
@@ -44,19 +46,28 @@ const { quotes, gaps, side, now, fetchedAt, caption } = Astro.props;
     {quotes.map((quote, index) => {
       const link = houseLink(quote);
       const late = isOld(minutesSince(quote.timestamp, fetchedAt));
+      const isCurrent = quote.id === current;
       return (
-        <tr data-rate={rateFor(quote, side)} data-house={quoteHouse(quote)}>
+        <tr
+          data-rate={rateFor(quote, side)}
+          data-house={quoteHouse(quote)}
+          aria-current={isCurrent ? "true" : undefined}
+        >
           <th scope="row">
-            <a
-              href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
-            >
-              {quoteHouse(quote)}
-              {link.external && (
-                <span class="visually-hidden">, opens its website</span>
-              )}
-            </a>
+            {isCurrent ? (
+              quoteHouse(quote)
+            ) : (
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+              >
+                {quoteHouse(quote)}
+                {link.external && (
+                  <span class="visually-hidden">, opens its website</span>
+                )}
+              </a>
+            )}
             {late && (
               <span class="late">
                 Rate from <Age at={quote.timestamp} now={now} />
@@ -74,10 +85,14 @@ const { quotes, gaps, side, now, fetchedAt, caption } = Astro.props;
             {gaps[index]}
           </td>
           <td class="details-col">
-            <a href={`/house/${quote.id}/`}>
-              Details
-              <span class="visually-hidden"> of {quoteHouse(quote)}</span>
-            </a>
+            {isCurrent ? (
+              "This house"
+            ) : (
+              <a href={`/house/${quote.id}/`}>
+                Details
+                <span class="visually-hidden"> of {quoteHouse(quote)}</span>
+              </a>
+            )}
           </td>
         </tr>
       );
@@ -178,8 +193,22 @@ const { quotes, gaps, side, now, fetchedAt, caption } = Astro.props;
     font-weight: 500;
   }
 
-  :global(.board:not([data-reading="ok"])) .total-col {
+  /* The totals are for a typed amount, which only the board of all the rates has. */
+  .total-col {
     display: none;
+  }
+
+  :global(.board[data-reading="ok"]) .total-col {
+    display: table-cell;
+  }
+
+  tr[aria-current] > * {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  tr[aria-current] > .details-col {
+    font-size: 0.875rem;
   }
 
   .details-col a {
