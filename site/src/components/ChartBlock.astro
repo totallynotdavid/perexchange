@@ -22,8 +22,15 @@ const { series, end, subject, name, ranges, initial } = Astro.props;
 const charts = rangeCharts(series, end, ranges);
 const kinds = Object.fromEntries(series.map((one) => [one.id, one.kind]));
 
-function describe(label: string, summary: (typeof charts)[number]["summaries"][number]): string {
-  if (summary.latest === null || summary.low === null || summary.high === null) {
+function describe(
+  label: string,
+  summary: (typeof charts)[number]["summaries"][number],
+): string {
+  if (
+    summary.latest === null ||
+    summary.low === null ||
+    summary.high === null
+  ) {
     return "";
   }
   const spread =
@@ -52,7 +59,11 @@ function describe(label: string, summary: (typeof charts)[number]["summaries"][n
   {charts.map(({ range, wide, narrow, summaries, readings }) => {
     const title = `${subject}, ${RANGE_LABELS[range].toLowerCase()}. ${summaries.map((s) => describe(s.label, s)).join(". ")}.`;
     return (
-      <figure id={`chart-${name}-${range}`} data-range={range} data-readings={JSON.stringify(readings)}>
+      <figure
+        id={`chart-${name}-${range}`}
+        data-range={range}
+        data-readings={JSON.stringify(readings)}
+      >
         {wide.series.length === 0 ? (
           <p class="empty">No readings in this range yet.</p>
         ) : (
@@ -62,11 +73,15 @@ function describe(label: string, summary: (typeof charts)[number]["summaries"][n
                 summary.latest === null ? null : (
                   <p class="reading" data-series={summary.id}>
                     <span class="name">
-                      <span class={`swatch ${kinds[summary.id]}`} aria-hidden="true" />
+                      <span
+                        class={`swatch ${kinds[summary.id]}`}
+                        aria-hidden="true"
+                      />
                       {summary.label}
                     </span>
                     <span class="value num">
-                      <span class="unit">S/</span> <span data-value>{formatPrice(summary.latest)}</span>
+                      <span class="unit">S/</span>{" "}
+                      <span data-value>{formatPrice(summary.latest)}</span>
                     </span>
                     <span class="change num" data-change>
                       {changeText(summary)}
@@ -75,7 +90,13 @@ function describe(label: string, summary: (typeof charts)[number]["summaries"][n
                 ),
               )}
             </figcaption>
-            <ChartSvg chart={wide} size="wide" titleId={`title-${name}-${range}-wide`} title={title} kinds={kinds} />
+            <ChartSvg
+              chart={wide}
+              size="wide"
+              titleId={`title-${name}-${range}-wide`}
+              title={title}
+              kinds={kinds}
+            />
             <ChartSvg
               chart={narrow}
               size="narrow"

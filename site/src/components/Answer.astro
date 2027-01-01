@@ -20,7 +20,12 @@ const house = quoteHouse(best);
 const characters = view.currency.length + view.figure.length;
 ---
 
-<section class="hero" data-side={side} aria-labelledby={`title-${side}`} style={`--characters: ${characters}`}>
+<section
+  class="hero"
+  data-side={side}
+  aria-labelledby={`title-${side}`}
+  style={`--characters: ${characters}`}
+>
   <div class="layout">
     <h2 id={`title-${side}`} class="visually-hidden">
       {title}
@@ -49,12 +54,18 @@ const characters = view.currency.length + view.figure.length;
       >
         {link.external ? "Go to" : "See"}
         {house}
-        {link.external && <span class="visually-hidden">, opens its website</span>}
+        {link.external && (
+          <span class="visually-hidden">, opens its website</span>
+        )}
       </a>
       <p class="rate-age">
         Rate from <Age at={best.timestamp} now={now} />
       </p>
-      <p class="rate-advice" data-since={best.timestamp} hidden={!isOld(minutesSince(best.timestamp, now))}>
+      <p
+        class="rate-advice"
+        data-since={best.timestamp}
+        hidden={!isOld(minutesSince(best.timestamp, now))}
+      >
         Check it with the house before you go.
       </p>
     </div>

@@ -26,7 +26,11 @@ const history = latest
   : null;
 
 const house = quote ? quoteHouse(quote) : "This house";
-const heading = !quote ? "Rates not available" : isVariant(quote) ? `${house}, ${variantLabel(quote)}` : house;
+const heading = !quote
+  ? "Rates not available"
+  : isVariant(quote)
+    ? `${house}, ${variantLabel(quote)}`
+    : house;
 ---
 
 <Base

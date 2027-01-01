@@ -14,10 +14,12 @@ const { sources } = Astro.props;
 const DAYS = 7;
 
 // The rates above do not depend on this drawing, so a history that cannot be read leaves it out.
-const history = await loadHistory(undefined, undefined, DAYS).catch((error: unknown) => {
-  console.error(error);
-  return null;
-});
+const history = await loadHistory(undefined, undefined, DAYS).catch(
+  (error: unknown) => {
+    console.error(error);
+    return null;
+  },
+);
 const sides: Side[] = ["buy", "sell"];
 const drawings = sides.map((side) => ({
   side,
@@ -37,7 +39,11 @@ function change(from: number, to: number): string {
   drawing === null ? null : (
     <figure class="engraving" data-side={side}>
       <div class="plate">
-        <svg viewBox={`0 0 ${ENGRAVING.width} ${ENGRAVING.height}`} preserveAspectRatio="none" aria-hidden="true">
+        <svg
+          viewBox={`0 0 ${ENGRAVING.width} ${ENGRAVING.height}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
           <path class="fine" d={drawing.fine} />
           <path class="best" d={drawing.best} />
         </svg>
