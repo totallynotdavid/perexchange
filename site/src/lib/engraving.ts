@@ -13,12 +13,13 @@ const FINE_LINES = 26;
 const REACH = 0.85;
 
 export interface Engraving {
-  /** The best rate over time. */
-  best: string;
+  /** The line the drawing is about: one house's rate, or the best rate. */
+  bold: string;
   /** Every other line, as one path. */
   fine: string;
-  first: { t: number; rate: number };
-  last: { t: number; rate: number };
+  /** The first and the last rate of the bold line. */
+  first: number;
+  last: number;
 }
 
 /** The last moment of each of `COLUMNS` equal stretches of time that hold one. */
@@ -43,11 +44,16 @@ function rateAt(rates: number[], share: number): number {
   return under + (over - under) * (at % 1);
 }
 
-function pathOf(points: [number, number][]): string {
+/** Draws a line that breaks where a point is missing. */
+function pathOf(points: ([number, number] | null)[]): string {
   return points
-    .map(([x, y], i) => {
-      const before = points[i - 1];
-      return before === undefined
+    .map((point, i) => {
+      if (point === null) {
+        return "";
+      }
+      const before = points[i - 1] ?? null;
+      const [x, y] = point;
+      return before === null
         ? `M${x} ${y}`
         : `l${x - before[0]} ${y - before[1]}`;
     })
@@ -56,39 +62,47 @@ function pathOf(points: [number, number][]): string {
 
 /**
  * Draws the market the way a banknote is engraved: parallel lines, each at a fixed share
- * of the houses, so they crowd where houses agree and spread where they do not. Null
- * until there are two readings to join.
+ * of the houses, so they crowd where houses agree and spread where they do not. `house`
+ * holds one house's rate by time, and its line is then the bold one. Null until the bold
+ * line has two readings to join.
  */
-export function engrave(moments: MarketMoment[]): Engraving | null {
+export function engrave(
+  moments: MarketMoment[],
+  house?: ReadonlyMap<number, number>,
+): Engraving | null {
   const sampled = sample(moments);
-  const first = sampled[0];
-  const last = sampled.at(-1);
-  if (first === undefined || last === undefined || first === last) {
+  const start = sampled[0]?.t ?? 0;
+  const end = sampled.at(-1)?.t ?? 0;
+
+  const shares = Array.from({ length: FINE_LINES + 1 }, (_, line) =>
+    sampled.map(({ rates }) => rateAt(rates, (line / FINE_LINES) * REACH)),
+  );
+  const [best = [], ...rest] = shares;
+  const bold = house ? sampled.map(({ t }) => house.get(t) ?? null) : best;
+  const fine = house ? shares : rest;
+
+  const known = bold.filter((rate) => rate !== null);
+  const first = known[0];
+  const last = known.at(-1);
+  if (first === undefined || last === undefined || known.length < 2) {
     return null;
   }
 
-  const lines = Array.from({ length: FINE_LINES + 1 }, (_, line) =>
-    sampled.map(({ rates }) => rateAt(rates, (line / FINE_LINES) * REACH)),
-  );
-  const low = Math.min(...lines.flat());
-  const high = Math.max(...lines.flat());
+  const low = Math.min(...known, ...shares.flat());
+  const high = Math.max(...known, ...shares.flat());
   const { width, height } = ENGRAVING;
 
-  const x = (t: number) =>
-    Math.round(((t - first.t) / (last.t - first.t)) * width);
+  const x = (t: number) => Math.round(((t - start) / (end - start)) * width);
   const y = (rate: number) =>
     high === low
       ? height / 2
       : Math.round(height - ((rate - low) / (high - low)) * height);
-  const paths = lines.map((line) =>
-    pathOf(line.map((rate, i) => [x((sampled[i] as MarketMoment).t), y(rate)])),
-  );
+  const draw = (line: (number | null)[]) =>
+    pathOf(
+      line.map((rate, i) =>
+        rate === null ? null : [x((sampled[i] as MarketMoment).t), y(rate)],
+      ),
+    );
 
-  const rateOf = (moment: MarketMoment) => moment.rates[0] as number;
-  return {
-    best: paths[0] as string,
-    fine: paths.slice(1).join(""),
-    first: { t: first.t, rate: rateOf(first) },
-    last: { t: last.t, rate: rateOf(last) },
-  };
+  return { bold: draw(bold), fine: fine.map(draw).join(""), first, last };
 }

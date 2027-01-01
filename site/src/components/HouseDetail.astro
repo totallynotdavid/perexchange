@@ -1,7 +1,11 @@
 ---
-import Age from "./Age.astro";
 import Band from "./Band.astro";
 import ChartBlock from "./ChartBlock.astro";
+import Hero from "./Hero.astro";
+import MarketEngraving from "./MarketEngraving.astro";
+import RateTable from "./RateTable.astro";
+import SideSwitch from "./SideSwitch.astro";
+import { answer } from "../lib/amount.ts";
 import { formatPrice } from "../lib/format.ts";
 import { HOUSE_RANGES } from "../lib/range.ts";
 import type { History, Latest, Quote } from "../lib/data.ts";
@@ -12,7 +16,13 @@ import {
   sameHouse,
   variantLabel,
 } from "../lib/houses.ts";
-import { houseSeries, placeOf, rateFor } from "../lib/market.ts";
+import {
+  houseSeries,
+  placeOf,
+  rank,
+  rateFor,
+  windowAround,
+} from "../lib/market.ts";
 import type { Side } from "../lib/market.ts";
 
 interface Props {
@@ -22,26 +32,25 @@ interface Props {
   history: History | null;
 }
 
+/** How many houses the comparison shows, this one among them. */
+const COMPARED = 5;
+
 const { latest, quote, history } = Astro.props;
 const now = Date.now();
 const variant = isVariant(quote);
 const house = quoteHouse(quote);
 const heading = variant ? `${house}, ${variantLabel(quote)}` : house;
 const site = houseSite(quote);
+const sources = new Set(latest.rates.map((rate) => rate.source));
 const variants = latest.rates.filter(
   (rate) => rate.id !== quote.id && sameHouse(rate, quote),
 );
 
-const sides: { side: Side; title: string }[] = [
-  { side: "buy", title: "To buy US$1, you pay" },
-  { side: "sell", title: "To sell US$1, you get" },
-];
-
-function standing(one: Quote, side: Side): string {
-  const place = placeOf(latest.rates, one, side, latest.generated_at);
+function standing(side: Side): string {
   if (variant) {
     return "A special rate, so it is not ranked against other houses";
   }
+  const place = placeOf(latest.rates, quote, side, latest.generated_at);
   if (place === null) {
     return "Not ranked: this rate has not changed for over a day";
   }
@@ -50,8 +59,41 @@ function standing(one: Quote, side: Side): string {
       ? "The only house with a current rate"
       : `Best of ${place.of} houses`;
   }
-  return `No. ${place.place} of ${place.of}, S/ ${formatPrice(place.gap)} behind the best`;
+  return `No. ${place.place} of ${place.of} houses, S/ ${formatPrice(place.gap)} ${side === "buy" ? "more" : "less"} than the best`;
 }
+
+const sides = [
+  {
+    side: "buy" as const,
+    title: `Buy dollars at ${heading}`,
+    label: "To buy US$1, you pay",
+  },
+  {
+    side: "sell" as const,
+    title: `Sell dollars at ${heading}`,
+    label: "To sell US$1, you get",
+  },
+].map((one) => {
+  const ranked = rank(latest.rates, one.side, latest.generated_at);
+  const rows = ranked.map((each) => ({
+    rate: rateFor(each, one.side),
+    house: quoteHouse(each),
+  }));
+  const { gaps } = answer(one.side, "usd", { kind: "empty" }, rows);
+  const at = ranked.findIndex((each) => each.id === quote.id);
+  const { from, to } = windowAround(at, ranked.length, COMPARED);
+
+  return {
+    ...one,
+    standing: standing(one.side),
+    near:
+      at === -1
+        ? null
+        : { quotes: ranked.slice(from, to), gaps: gaps.slice(from, to) },
+    count: ranked.length,
+  };
+});
+const isCompared = sides.some(({ near }) => near !== null);
 
 const points = history === null ? [] : houseSeries(history.snapshots, quote.id);
 const series = [
@@ -70,153 +112,155 @@ const series = [
 ];
 ---
 
-<Band>
-  <div class="container opening">
-    <div>
-      <h1>{heading}</h1>
-      <p class="age">
-        Rate from <Age at={quote.timestamp} now={now} />
-      </p>
+<div class="sided">
+  <Band>
+    <div class="container opening">
+      <div class="controls">
+        <h1>{heading}</h1>
+        <SideSwitch />
+      </div>
+      <div class="stacked">
+        {sides.map((one) => (
+          <Hero
+            side={one.side}
+            title={one.title}
+            label={one.label}
+            currency="S/"
+            figure={formatPrice(rateFor(quote, one.side))}
+            quote={quote}
+            link={site === null ? null : { href: site, external: true }}
+            now={now}
+          >
+            <p class="standing">{one.standing}</p>
+          </Hero>
+        ))}
+      </div>
     </div>
-    <div class="figures">
-      {sides.map(({ side, title }) => (
-        <section aria-labelledby={`figure-${side}`}>
-          <h2 id={`figure-${side}`}>{title}</h2>
-          <p class="figure">
-            <span class="currency">S/</span>
-            {formatPrice(rateFor(quote, side))}
-          </p>
-          <p class="standing">{standing(quote, side)}</p>
-        </section>
-      ))}
-    </div>
-    {site !== null && (
-      <a class="cta" href={site} target="_blank" rel="noopener noreferrer">
-        Go to {house}
-        <span class="visually-hidden">, opens its website</span>
-      </a>
+    <MarketEngraving
+      sources={sources}
+      house={{ id: quote.id, name: heading }}
+    />
+  </Band>
+
+  <div class="container page-body below">
+    <section aria-labelledby="rate-history">
+      <h2 id="rate-history">Rate history</h2>
+      {history === null ? (
+        <div class="state error" role="alert">
+          <h3>The history is not available right now</h3>
+          <p>The rates above are current.</p>
+          <a class="button" href="">
+            Try again
+          </a>
+        </div>
+      ) : (
+        <ChartBlock
+          series={series}
+          end={Date.parse(latest.generated_at)}
+          subject={`${heading} in soles per US$1`}
+          name="house"
+          ranges={HOUSE_RANGES}
+          initial="7d"
+        />
+      )}
+    </section>
+
+    {isCompared && (
+      <section aria-labelledby="closest">
+        <h2 id="closest">Closest rates</h2>
+        <div>
+          {sides.map(({ side, near, count }) =>
+            near === null ? null : (
+              <div data-side={side}>
+                <RateTable
+                  quotes={near.quotes}
+                  gaps={near.gaps}
+                  side={side}
+                  now={now}
+                  fetchedAt={latest.generated_at}
+                  caption={`${house} and the houses closest to its rate`}
+                  current={quote.id}
+                />
+                <a class="all" href="/">
+                  Compare all {count} houses
+                </a>
+              </div>
+            ),
+          )}
+        </div>
+      </section>
+    )}
+
+    {variants.length > 0 && (
+      <section aria-labelledby="variants">
+        <h2 id="variants">Other rates from {house}</h2>
+        <ul>
+          {variants.map((other) => (
+            <li>
+              <a href={`/house/${other.id}/`}>
+                {isVariant(other) ? variantLabel(other) : "Standard rate"}
+              </a>
+              <dl>
+                <div>
+                  <dt>You pay</dt>
+                  <dd class="num">S/ {formatPrice(other.sell)}</dd>
+                </div>
+                <div>
+                  <dt>You get</dt>
+                  <dd class="num">S/ {formatPrice(other.buy)}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </section>
     )}
   </div>
-</Band>
-
-<div class="container page-body below">
-  <section class="history" aria-labelledby="rate-history">
-    <h2 id="rate-history">Rate history</h2>
-    {history === null ? (
-      <div class="state error" role="alert">
-        <h3>The history is not available right now</h3>
-        <p>The rates above are current.</p>
-        <a class="button" href="">
-          Try again
-        </a>
-      </div>
-    ) : (
-      <ChartBlock
-        series={series}
-        end={Date.parse(latest.generated_at)}
-        subject={`${heading} in soles per US$1`}
-        name="house"
-        ranges={HOUSE_RANGES}
-        initial="24h"
-      />
-    )}
-  </section>
-
-  {variants.length > 0 && (
-    <section class="variants" aria-labelledby="variants">
-      <h2 id="variants">Other rates from {house}</h2>
-      <ul>
-        {variants.map((other) => (
-          <li>
-            <a href={`/house/${other.id}/`}>
-              {isVariant(other) ? variantLabel(other) : "Standard rate"}
-            </a>
-            <dl>
-              <div>
-                <dt>You pay</dt>
-                <dd class="num">S/ {formatPrice(other.sell)}</dd>
-              </div>
-              <div>
-                <dt>You get</dt>
-                <dd class="num">S/ {formatPrice(other.buy)}</dd>
-              </div>
-            </dl>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
 </div>
+
+<script>
+  import { bindSide, storageOf } from "../lib/choices.ts";
+
+  bindSide(document, storageOf(document));
+</script>
 
 <style>
   .opening {
-    display: grid;
-    gap: var(--space-8);
-    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+    padding-block: clamp(1rem, 2.5vw, 2rem) var(--space-6);
   }
 
-  .figures {
-    display: grid;
-    gap: var(--space-6) var(--space-12);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  }
-
-  .figures h2 {
-    color: var(--band-muted);
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.5rem;
-  }
-
-  .figure {
-    margin: 0;
-    font-size: clamp(5rem, 11vw, 9.5rem);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.05em;
-    line-height: 1.05;
-    white-space: nowrap;
-  }
-
-  .currency {
-    font-size: 0.4em;
-    font-weight: 400;
-    /* The space after it is set at the figure's size, which is too wide here. */
-    margin-right: -0.3em;
-    vertical-align: 0.82em;
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
   }
 
   .standing {
     margin: var(--space-2) 0 0;
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
     text-wrap: pretty;
-  }
-
-  .cta {
-    justify-self: start;
-  }
-
-  .age {
-    margin: var(--space-1) 0 0;
-    color: var(--band-muted);
-  }
-
-  .age :global(time.old) {
-    color: var(--band-fg);
-    font-weight: 600;
   }
 
   .below {
     display: grid;
-    gap: clamp(2.5rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(3.5rem, 7vw, 6rem);
   }
 
   .below section > h2 {
     margin-bottom: var(--space-6);
   }
 
-  .variants {
-    max-width: 44rem;
+  .all {
+    display: inline-block;
+    margin-top: var(--space-6);
+    font-weight: 500;
   }
 
   ul {
@@ -233,6 +277,10 @@ const series = [
     gap: var(--space-1) var(--space-6);
     padding-block: var(--space-3);
     border-bottom: 1px solid var(--border-subtle);
+  }
+
+  li:first-child {
+    padding-top: 0;
   }
 
   /* A house's own label for the rate, often lowercase, so it starts with a capital. */
@@ -264,9 +312,18 @@ const series = [
     margin: 0;
   }
 
-  @media (max-width: 39.99rem) {
-    .cta {
+  @media (max-width: 47.99rem) {
+    .controls :global(.side-switch) {
       width: 100%;
+    }
+  }
+
+  /* The headings stand in one column, as on the page of all the rates. */
+  @media (min-width: 62rem) {
+    .below section {
+      display: grid;
+      grid-template-columns: 20rem minmax(0, 1fr);
+      gap: var(--space-12);
     }
   }
 </style>

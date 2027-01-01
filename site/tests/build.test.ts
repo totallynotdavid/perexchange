@@ -203,7 +203,7 @@ describe("the site built from a recorded snapshot", () => {
     const html = text(await page("house/cambiafx/index.html", complete));
 
     expect(html).toContain(
-      "To buy US$1, you pay S/ 3.4580 No. 2 of 13, S/ 0.0030 behind the best",
+      "To buy US$1, you pay S/ 3.4580 No. 2 of 13 houses, S/ 0.0030 more than the best",
     );
     expect(html).toContain("To sell US$1, you get S/ 3.4300");
   });
@@ -227,11 +227,12 @@ describe("the site built from a recorded snapshot", () => {
     expect(link?.[1]).toBe("https://cambiafx.pe/");
   });
 
-  it("puts the age of the rate before the button on a house page", async () => {
+  it("puts the age of the rate beside the button on a house page", async () => {
     const house = text(await page("house/cambiafx/index.html"));
 
-    expect(house).toMatch(/CambiaFX Rate from \d+ \w+ ago .*Go to CambiaFX/);
-    expect(house).not.toContain("All houses");
+    expect(house).toMatch(
+      /Go to CambiaFX , opens its website Rate from \d+ \w+ ago/,
+    );
   });
 
   it("renders the library docs from the repository's own Markdown", async () => {
@@ -367,11 +368,10 @@ async function openHome(
 }
 
 describe("the amount field and the answer on the served home page", () => {
-  it("starts with an empty field in focus and the best rate, not an invented amount", async () => {
+  it("starts with an empty field and the best rate, not an invented amount", async () => {
     const home = await openHome();
 
     expect(home.input.value).toBe("");
-    expect(home.win.document.activeElement).toBe(home.input);
     expect(home.reading()).toBe("empty");
     expect(home.summary()).toBe(
       "Best rate per US$1 S/ 3.4550 at Gordito digital",

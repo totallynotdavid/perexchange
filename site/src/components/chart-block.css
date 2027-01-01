@@ -13,6 +13,20 @@
   margin: 0;
 }
 
+/* With room, the range stands on the row of the readings. */
+@media (min-width: 48rem) {
+  .chart-block .segmented {
+    z-index: 1;
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: end;
+  }
+
+  .chart-block figure {
+    grid-area: 1 / 1;
+  }
+}
+
 .chart-block:has(input[value="24h"]:checked) figure[data-range="24h"],
 .chart-block:has(input[value="7d"]:checked) figure[data-range="7d"],
 .chart-block:has(input[value="30d"]:checked) figure[data-range="30d"],

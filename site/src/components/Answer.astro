@@ -1,9 +1,8 @@
 ---
-import Age from "./Age.astro";
+import Hero from "./Hero.astro";
 import type { Answer } from "../lib/amount.ts";
 import type { Quote } from "../lib/data.ts";
 import { houseLink, quoteHouse } from "../lib/houses.ts";
-import { isOld, minutesSince } from "../lib/market.ts";
 import type { Side } from "../lib/market.ts";
 
 interface Props {
@@ -15,102 +14,32 @@ interface Props {
 }
 
 const { side, title, best, view, now } = Astro.props;
-const link = houseLink(best);
-const house = quoteHouse(best);
-const characters = view.currency.length + view.figure.length;
 ---
 
-<section
-  class="hero"
-  data-side={side}
-  aria-labelledby={`title-${side}`}
-  style={`--characters: ${characters}`}
+<Hero
+  side={side}
+  title={title}
+  label={view.label}
+  currency={view.currency}
+  figure={view.figure}
+  quote={best}
+  link={houseLink(best)}
+  now={now}
+  answers="amount"
 >
-  <div class="layout">
-    <h2 id={`title-${side}`} class="visually-hidden">
-      {title}
-    </h2>
-    <output class="answer" for="amount">
-      <span class="answer-label" data-part="label">
-        {view.label}
-      </span>
-      <span class="answer-figure">
-        <span class="currency" data-part="currency">
-          {view.currency}
-        </span>
-        <span data-part="figure">{view.figure}</span>
-      </span>
-      <span class="answer-house">at {house}</span>
-      <span class="answer-note" data-part="note">
-        {view.note}
-      </span>
-    </output>
-    <div class="go">
-      <a
-        class="cta"
-        href={link.href}
-        target={link.external ? "_blank" : undefined}
-        rel={link.external ? "noopener noreferrer" : undefined}
-      >
-        {link.external ? "Go to" : "See"}
-        {house}
-        {link.external && (
-          <span class="visually-hidden">, opens its website</span>
-        )}
-      </a>
-      <p class="rate-age">
-        Rate from <Age at={best.timestamp} now={now} />
-      </p>
-      <p
-        class="rate-advice"
-        data-since={best.timestamp}
-        hidden={!isOld(minutesSince(best.timestamp, now))}
-      >
-        Check it with the house before you go.
-      </p>
-    </div>
-  </div>
-</section>
+  <span class="house">at {quoteHouse(best)}</span>
+  <span class="note" data-part="note">
+    {view.note}
+  </span>
+</Hero>
 
 <style>
-  .hero {
-    container-type: inline-size;
-  }
-
-  .answer,
-  .answer > * {
+  .house,
+  .note {
     display: block;
   }
 
-  .answer-label {
-    color: var(--band-muted);
-    font-size: 1rem;
-    line-height: 1.5rem;
-  }
-
-  /* The figure fills the row at any length: a character is about 0.56 em wide. */
-  .answer-figure {
-    --room: 100cqi;
-
-    margin-left: -0.03em;
-    font-size: min(15rem, calc(var(--room) / (var(--characters) * 0.56)));
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.05em;
-    line-height: 1.05;
-    white-space: nowrap;
-  }
-
-  .currency {
-    font-size: 0.4em;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    /* The space after it is set at the figure's size, which is too wide here. */
-    margin-right: -0.3em;
-    vertical-align: 0.82em;
-  }
-
-  .answer-house {
+  .house {
     margin-top: var(--space-2);
     font-size: clamp(1.25rem, 2.4vw, 1.75rem);
     font-weight: 500;
@@ -118,7 +47,7 @@ const characters = view.currency.length + view.figure.length;
     line-height: 1.25;
   }
 
-  .answer-note {
+  .note {
     min-height: 1.5rem;
     margin-top: var(--space-1);
     color: var(--band-muted);
@@ -126,63 +55,9 @@ const characters = view.currency.length + view.figure.length;
     text-wrap: pretty;
   }
 
-  .go {
-    display: grid;
-    gap: var(--space-2) var(--space-4);
-    margin-top: var(--space-4);
-    justify-items: start;
-  }
-
-  .rate-age,
-  .rate-advice {
-    margin: 0;
-    color: var(--band-muted);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
-  /* On the coloured field an old rate stands out by weight, because amber would not read. */
-  .rate-age :global(time.old),
-  .rate-advice {
-    color: var(--band-fg);
-    font-weight: 600;
-  }
-
   @media (max-width: 39.99rem) {
-    .cta {
-      width: 100%;
-    }
-
-    .answer-note:empty {
+    .note:empty {
       display: none;
-    }
-  }
-
-  @media (min-width: 40rem) {
-    .go {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-  }
-
-  /* The way to the house stands at the end of the figure's row. */
-  @container (min-width: 60rem) {
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: var(--space-8);
-    }
-
-    .answer-figure {
-      --room: 100cqi - 17rem;
-    }
-
-    .go {
-      display: grid;
-      max-width: 15rem;
-      margin: 0;
     }
   }
 </style>

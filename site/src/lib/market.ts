@@ -88,6 +88,16 @@ export function placeOf(
   };
 }
 
+/** The `size` places around `at` in a list of `length`, moved inward at either end. */
+export function windowAround(
+  at: number,
+  length: number,
+  size: number,
+): { from: number; to: number } {
+  const from = Math.max(0, Math.min(at - Math.floor(size / 2), length - size));
+  return { from, to: Math.min(length, from + size) };
+}
+
 const REASONS: Record<Failure["reason"], string> = {
   blocked: "Blocks requests from our server",
   changed: "Changed its page, so we cannot read it",

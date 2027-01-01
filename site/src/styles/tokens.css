@@ -98,4 +98,6 @@
   --gutter: 1rem;
   --header-height: 3.5rem;
   --control-height: 2.75rem;
+  /* The controls of a page's coloured field: the switch, the amount and the way to a house. */
+  --control-height-large: 3.25rem;
 }

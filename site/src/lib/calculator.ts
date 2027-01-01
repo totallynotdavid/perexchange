@@ -131,7 +131,4 @@ export function bindBoard(doc: Document): void {
 
   calc.hidden = false;
   render();
-  if (doc.activeElement === null || doc.activeElement === doc.body) {
-    input.focus({ preventScroll: true });
-  }
 }
