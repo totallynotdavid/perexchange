@@ -37,19 +37,19 @@ branch, and what a reader sees while a run is in progress, are in
 
 Run these from the repository root.
 
-| Command                      | What it does                               |
-| ---------------------------- | ------------------------------------------ |
-| `mise run data:site`         | Fetch every source and record a snapshot.  |
-| `bun run --cwd site dev`     | Serve the site with live reload.           |
-| `bun run --cwd site preview` | Serve the built site.                      |
-| `bun run --cwd site build`   | Build into `site/dist`.                    |
-| `mise run lint:site`         | Lint with oxlint and check `.astro` files. |
-| `mise run typecheck:site`    | Type-check with `astro check`.             |
-| `mise run test:site`         | Check colour contrast and run the tests.   |
+| Command                      | What it does                              |
+| ---------------------------- | ----------------------------------------- |
+| `mise run data:site`         | Fetch every source and record a snapshot. |
+| `bun run --cwd site dev`     | Serve the site with live reload.          |
+| `bun run --cwd site preview` | Serve the built site.                     |
+| `bun run --cwd site build`   | Build into `site/dist`.                   |
+| `mise run lint:site`         | Lint with oxlint.                         |
+| `mise run typecheck:site`    | Type-check with `astro check`.            |
+| `mise run test:site`         | Check colour contrast and run the tests.  |
 
-`mise run fix:site` formats the `.astro` files with Prettier, because oxfmt does
-not read them. Prettier moves spaces around inline tags, so the build test
-checks that the spaces in the rendered text survive.
+`mise run fix:format` formats the `.astro` files with oxfmt. It moves spaces
+around inline tags, so the build test checks that the spaces in the rendered
+text survive.
 
 The site reads the published `data` branch, in `dev` and `preview` too. To work
 from a local copy, run `mise run data:site`, which fills `site/data`, and start

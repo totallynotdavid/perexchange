@@ -15,7 +15,8 @@ const { chart, titleId, title, kinds, size } = Astro.props;
 
 const across = (x: number) => `${((x / chart.width) * 100).toFixed(2)}%`;
 const down = (y: number) => `${((y / chart.height) * 100).toFixed(2)}%`;
-const fromRight = (x: number) => `${(100 - (x / chart.width) * 100).toFixed(2)}%`;
+const fromRight = (x: number) =>
+  `${(100 - (x / chart.width) * 100).toFixed(2)}%`;
 // A zero-length segment with round caps draws a circle that stays round when the drawing stretches.
 const dot = (x: number, y: number) => `M${x} ${y}h0`;
 
@@ -40,11 +41,19 @@ const count = chart.series[0]?.dots.length ?? 0;
   >
     <title id={titleId}>{title}</title>
     {chart.yTicks.map((tick) => (
-      <line class="grid-line" x1={chart.plot.left} x2={chart.plot.right} y1={tick.y} y2={tick.y} />
+      <line
+        class="grid-line"
+        x1={chart.plot.left}
+        x2={chart.plot.right}
+        y1={tick.y}
+        y2={tick.y}
+      />
     ))}
     {chart.series.map((one) => (
       <>
-        {one.dots.length > 1 && <path class={`line ${kinds[one.id]}`} d={one.path} />}
+        {one.dots.length > 1 && (
+          <path class={`line ${kinds[one.id]}`} d={one.path} />
+        )}
         {(one.dots.length <= 2 ? one.dots : one.alone).map((point) => (
           <path class={`dot ${kinds[one.id]}`} d={dot(point.x, point.y)} />
         ))}
@@ -54,7 +63,10 @@ const count = chart.series[0]?.dots.length ?? 0;
   </svg>
   <div class="ticks" aria-hidden="true">
     {chart.yTicks.map((tick) => (
-      <span class="tick y" style={`top: ${down(tick.y)}; right: calc(${fromRight(chart.plot.left)} + 8px)`}>
+      <span
+        class="tick y"
+        style={`top: ${down(tick.y)}; right: calc(${fromRight(chart.plot.left)} + 8px)`}
+      >
         {tick.label}
       </span>
     ))}
@@ -75,7 +87,11 @@ const count = chart.series[0]?.dots.length ?? 0;
       aria-valuenow={count - 1}
       aria-valuetext="Latest"
     >
-      <span class="guide" style={`top: ${down(plot.top)}; bottom: ${down(height - plot.bottom)}`} hidden />
+      <span
+        class="guide"
+        style={`top: ${down(plot.top)}; bottom: ${down(height - plot.bottom)}`}
+        hidden
+      />
       <span class="when" hidden />
       {chart.series.map((one) => (
         <span class={`marker ${kinds[one.id]}`} data-series={one.id} hidden />

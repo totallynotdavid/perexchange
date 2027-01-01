@@ -352,7 +352,7 @@ async function openHome(
     rows: (side = "buy") =>
       [...results(side).querySelectorAll("tr[data-rate]")].map((row) => ({
         house: row.getAttribute("data-house"),
-        rate: row.querySelector(".price")!.textContent,
+        rate: row.querySelector(".price")!.textContent!.trim(),
         total: row.querySelector("[data-total]")!.textContent,
         link: row.querySelector<HTMLAnchorElement>("th a")!,
         late:

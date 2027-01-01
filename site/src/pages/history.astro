@@ -20,16 +20,30 @@ if (latest === null) {
   Astro.response.status = 503;
 }
 const history = latest
-  ? await loadHistory(undefined, undefined, ALL_DAYS).catch((error: unknown) => {
-      console.error(error);
-      return null;
-    })
+  ? await loadHistory(undefined, undefined, ALL_DAYS).catch(
+      (error: unknown) => {
+        console.error(error);
+        return null;
+      },
+    )
   : null;
 const sources = new Set((latest?.rates ?? []).map((quote) => quote.source));
 
-const sides: { side: Side; title: string; series: { label: string; kind: "sell" | "buy" } }[] = [
-  { side: "buy", title: "Cheapest price to buy US$1", series: { label: "Cheapest price for US$1", kind: "sell" } },
-  { side: "sell", title: "Best price to sell US$1", series: { label: "Best price for US$1", kind: "buy" } },
+const sides: {
+  side: Side;
+  title: string;
+  series: { label: string; kind: "sell" | "buy" };
+}[] = [
+  {
+    side: "buy",
+    title: "Cheapest price to buy US$1",
+    series: { label: "Cheapest price for US$1", kind: "sell" },
+  },
+  {
+    side: "sell",
+    title: "Best price to sell US$1",
+    series: { label: "Best price for US$1", kind: "buy" },
+  },
 ];
 const charts = sides.map((one) => {
   const points = bestSeries(history?.snapshots ?? [], one.side, sources);
@@ -75,11 +89,17 @@ function waiting(points: { t: number }[]): string {
 
       {history !== null &&
         charts.map(({ side, title, series, points, end }) => (
-          <section class="chart" data-side={side} aria-labelledby={`history-${side}`}>
+          <section
+            class="chart"
+            data-side={side}
+            aria-labelledby={`history-${side}`}
+          >
             <h2 id={`history-${side}`}>{title}</h2>
             {end !== null ? (
               <ChartBlock
-                series={[{ id: side, label: series.label, kind: series.kind, points }]}
+                series={[
+                  { id: side, label: series.label, kind: series.kind, points },
+                ]}
                 end={end}
                 subject={`${series.label}, in soles`}
                 name={side}

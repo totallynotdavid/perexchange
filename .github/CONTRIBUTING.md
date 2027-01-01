@@ -47,8 +47,7 @@ Each part has its own task:
 - `mise run test:min-python` runs the core unit tests on Python 3.12, the oldest
   version the package supports.
 
-`mise run fix` applies the safe lint fixes and formats every file. The `.astro`
-files are formatted with Prettier, because oxfmt does not read them.
+`mise run fix` applies the safe lint fixes and formats every file.
 
 Run one test file:
 

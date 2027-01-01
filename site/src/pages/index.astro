@@ -30,21 +30,42 @@ if (latest === null) {
 const now = Date.now();
 
 const sides: { side: Side; title: string; order: string }[] = [
-  { side: "buy", title: "Cheapest place to buy dollars", order: "cheapest first" },
-  { side: "sell", title: "Best place to sell dollars", order: "highest payout first" },
+  {
+    side: "buy",
+    title: "Cheapest place to buy dollars",
+    order: "cheapest first",
+  },
+  {
+    side: "sell",
+    title: "Best place to sell dollars",
+    order: "highest payout first",
+  },
 ];
 const panels = (latest === null ? [] : sides).flatMap((one) => {
-  const ranked = latest === null ? [] : rank(latest.rates, one.side, latest.generated_at);
+  const ranked =
+    latest === null ? [] : rank(latest.rates, one.side, latest.generated_at);
   const best = ranked[0];
   if (best === undefined) {
     return [];
   }
-  const rows = ranked.map((quote) => ({ rate: rateFor(quote, one.side), house: quoteHouse(quote) }));
-  return [{ ...one, ranked, best, view: answer(one.side, "usd", { kind: "empty" }, rows) }];
+  const rows = ranked.map((quote) => ({
+    rate: rateFor(quote, one.side),
+    house: quoteHouse(quote),
+  }));
+  return [
+    {
+      ...one,
+      ranked,
+      best,
+      view: answer(one.side, "usd", { kind: "empty" }, rows),
+    },
+  ];
 });
 
 const anyRate = panels.length > 0;
-const missing = latest ? missingHouses(latest.rates, latest.failures, latest.generated_at) : [];
+const missing = latest
+  ? missingHouses(latest.rates, latest.failures, latest.generated_at)
+  : [];
 const sources = new Set((latest?.rates ?? []).map((quote) => quote.source));
 ---
 
@@ -64,7 +85,9 @@ const sources = new Set((latest?.rates ?? []).map((quote) => quote.source));
 
   {latest !== null && !anyRate && (
     <div class="notice">
-      <p class="empty">No house has a current rate. See the houses we could not read below.</p>
+      <p class="empty">
+        No house has a current rate. See the houses we could not read below.
+      </p>
       {missing.length > 0 && <MissingHouses houses={missing} open />}
     </div>
   )}
@@ -79,7 +102,13 @@ const sources = new Set((latest?.rates ?? []).map((quote) => quote.source));
             <AmountField />
           </div>
           {panels.map(({ side, title, best, view }) => (
-            <Answer side={side} title={title} best={best} view={view} now={now} />
+            <Answer
+              side={side}
+              title={title}
+              best={best}
+              view={view}
+              now={now}
+            />
           ))}
         </div>
         <MarketEngraving sources={sources} />
@@ -87,7 +116,11 @@ const sources = new Set((latest?.rates ?? []).map((quote) => quote.source));
 
       <div class="container page-body houses">
         {panels.map(({ side, order, ranked, view }) => (
-          <section class="results" data-side={side} aria-labelledby={`houses-${side}`}>
+          <section
+            class="results"
+            data-side={side}
+            aria-labelledby={`houses-${side}`}
+          >
             <h2 id={`houses-${side}`}>
               {houseCount(ranked.length)}, {order}
             </h2>

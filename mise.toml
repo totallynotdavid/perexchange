@@ -6,7 +6,7 @@ python = "3.15.2"
 uv = "0.13.10"
 node = "26.13.1"
 bun = "1.4.5"
-oxfmt = "0.80.0"
+oxfmt = "0.85.0"
 
 [env]
 # uv prefers the Python on PATH, which mise puts first, and downloads one only
@@ -40,15 +40,12 @@ description = "Check Python lint and formatting with ruff"
 run = ["uv run ruff check --no-fix .", "uv run ruff format --check ."]
 
 [tasks."lint:format"]
-description = "Check Markdown, YAML, JSON and TypeScript formatting with oxfmt"
+description = "Check Markdown, YAML, JSON, TypeScript and Astro formatting with oxfmt"
 run = "oxfmt --check ."
 
 [tasks."lint:site"]
-description = "Check the site with oxlint, and its .astro files with Prettier"
-run = [
-  "bun x oxlint --deny-warnings",
-  "bun x prettier --plugin prettier-plugin-astro --print-width 120 --check \"src/**/*.astro\"",
-]
+description = "Check the site with oxlint"
+run = "bun x oxlint --deny-warnings"
 dir = "site"
 
 [tasks.fix]
@@ -60,15 +57,12 @@ description = "Fix Python lint and format it with ruff"
 run = ["uv run ruff check --fix .", "uv run ruff format ."]
 
 [tasks."fix:format"]
-description = "Format Markdown, YAML, JSON and TypeScript with oxfmt"
+description = "Format Markdown, YAML, JSON, TypeScript and Astro with oxfmt"
 run = "oxfmt --write ."
 
 [tasks."fix:site"]
-description = "Fix the site with oxlint, and format its .astro files with Prettier"
-run = [
-  "bun x oxlint --fix",
-  "bun x prettier --plugin prettier-plugin-astro --print-width 120 --write \"src/**/*.astro\"",
-]
+description = "Fix the site with oxlint"
+run = "bun x oxlint --fix"
 dir = "site"
 
 [tasks.typecheck]

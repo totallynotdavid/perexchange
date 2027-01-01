@@ -10,13 +10,20 @@ export async function getStaticPaths() {
     slug: LIBRARY_SLUGS[entry.id],
     entry,
   }));
-  const site = (await getCollection("site")).map((entry) => ({ slug: entry.id, entry }));
-  return [...library, ...site].map(({ slug, entry }) => ({ params: { slug }, props: { entry } }));
+  const site = (await getCollection("site")).map((entry) => ({
+    slug: entry.id,
+    entry,
+  }));
+  return [...library, ...site].map(({ slug, entry }) => ({
+    params: { slug },
+    props: { entry },
+  }));
 }
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
-const heading = headings.find((one) => one.depth === 1)?.text ?? "Documentation";
+const heading =
+  headings.find((one) => one.depth === 1)?.text ?? "Documentation";
 const current = Astro.params.slug;
 ---
 

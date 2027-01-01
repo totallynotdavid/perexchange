@@ -53,7 +53,9 @@ const { quotes, gaps, side, now, fetchedAt, caption } = Astro.props;
               rel={link.external ? "noopener noreferrer" : undefined}
             >
               {quoteHouse(quote)}
-              {link.external && <span class="visually-hidden">, opens its website</span>}
+              {link.external && (
+                <span class="visually-hidden">, opens its website</span>
+              )}
             </a>
             {late && (
               <span class="late">
@@ -61,14 +63,20 @@ const { quotes, gaps, side, now, fetchedAt, caption } = Astro.props;
               </span>
             )}
           </th>
-          <td class="num rate-col price">{formatPrice(rateFor(quote, side))}</td>
+          <td class="num rate-col price">
+            {formatPrice(rateFor(quote, side))}
+          </td>
           <td class="num total-col" data-total />
-          <td class:list={["num", "gap-col", { best: gaps[index] === "Best" }]} data-gap>
+          <td
+            class:list={["num", "gap-col", { best: gaps[index] === "Best" }]}
+            data-gap
+          >
             {gaps[index]}
           </td>
           <td class="details-col">
             <a href={`/house/${quote.id}/`}>
-              Details<span class="visually-hidden"> of {quoteHouse(quote)}</span>
+              Details
+              <span class="visually-hidden"> of {quoteHouse(quote)}</span>
             </a>
           </td>
         </tr>
