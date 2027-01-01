@@ -1,30 +1,14 @@
 {
- "generated_at": "2027-01-01T16:51:23Z",
+ "generated_at": "2027-01-01T17:51:18Z",
  "library_version": "2.1.0",
  "rates": [
   {
-   "id": "cambioseguro",
-   "source": "cambioseguro",
-   "name": "cambioseguro",
-   "buy": 3.467,
-   "sell": 3.5,
-   "timestamp": "2027-01-01T16:50:53Z"
-  },
-  {
-   "id": "cambioseguro-comparative",
-   "source": "cambioseguro",
-   "name": "cambioseguro_comparative",
-   "buy": 3.4523,
-   "sell": 3.5244,
-   "timestamp": "2027-01-01T16:50:53Z"
-  },
-  {
-   "id": "cambioseguro-paralelo",
-   "source": "cambioseguro",
-   "name": "cambioseguro_paralelo",
-   "buy": 3.4482,
-   "sell": 3.5222,
-   "timestamp": "2027-01-01T16:50:53Z"
+   "id": "cambiosol",
+   "source": "cambiosol",
+   "name": "cambiosol",
+   "buy": 3.1,
+   "sell": 3.9,
+   "timestamp": "2027-01-01T17:51:15Z"
   },
   {
    "id": "chapacambio",
@@ -40,7 +24,7 @@
    "name": "chaskidolar",
    "buy": 3.455,
    "sell": 3.497,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "cambio-mundial",
@@ -83,14 +67,6 @@
    "timestamp": "2026-12-31T18:39:14Z"
   },
   {
-   "id": "cambiosol",
-   "source": "cuantoestaeldolar",
-   "name": "cambiosol",
-   "buy": 3.1,
-   "sell": 3.9,
-   "timestamp": "2027-01-01T16:48:20Z"
-  },
-  {
    "id": "dolarex",
    "source": "cuantoestaeldolar",
    "name": "Dolarex",
@@ -99,20 +75,12 @@
    "timestamp": "2026-12-28T20:36:10Z"
   },
   {
-   "id": "defi-peru",
-   "source": "cuantoestaeldolar",
-   "name": "DEFI PERU",
-   "buy": 3.47,
-   "sell": 3.52,
-   "timestamp": "2026-12-31T18:53:02Z"
-  },
-  {
    "id": "gordito-digital",
    "source": "cuantoestaeldolar",
    "name": "Gordito digital",
    "buy": 3.475,
    "sell": 3.495,
-   "timestamp": "2027-01-01T16:50:53Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "metafx",
@@ -123,12 +91,28 @@
    "timestamp": "2026-12-31T18:20:06Z"
   },
   {
+   "id": "defiperu",
+   "source": "defiperu",
+   "name": "defiperu",
+   "buy": 3.47,
+   "sell": 3.52,
+   "timestamp": "2027-01-01T17:51:14Z"
+  },
+  {
+   "id": "dichikash",
+   "source": "dichikash",
+   "name": "dichikash",
+   "buy": 3.459,
+   "sell": 3.51,
+   "timestamp": "2027-01-01T17:51:14Z"
+  },
+  {
    "id": "dinekash",
    "source": "dinekash",
    "name": "dinekash",
    "buy": 3.45,
    "sell": 3.5,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "dollarhouse",
@@ -136,7 +120,7 @@
    "name": "dollarhouse",
    "buy": 3.481,
    "sell": 3.487,
-   "timestamp": "2027-01-01T16:50:53Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "inticambio",
@@ -144,7 +128,7 @@
    "name": "inticambio",
    "buy": 3.48,
    "sell": 3.489,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "kambioonline",
@@ -160,7 +144,7 @@
    "name": "marketdollar",
    "buy": 3.47,
    "sell": 3.495,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "masscambio",
@@ -168,7 +152,7 @@
    "name": "masscambio",
    "buy": 3.405,
    "sell": 4.05,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "moneyhouse",
@@ -176,7 +160,7 @@
    "name": "moneyhouse",
    "buy": 3.482,
    "sell": 3.489,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "moneyplus",
@@ -184,7 +168,7 @@
    "name": "moneyplus",
    "buy": 3.4,
    "sell": 3.5,
-   "timestamp": "2027-01-01T16:50:53Z"
+   "timestamp": "2027-01-01T17:51:12Z"
   },
   {
    "id": "okane",
@@ -200,7 +184,7 @@
    "name": "srcambio",
    "buy": 3.47,
    "sell": 3.495,
-   "timestamp": "2027-01-01T16:50:53Z"
+   "timestamp": "2027-01-01T17:51:12Z"
   },
   {
    "id": "tkambio",
@@ -208,7 +192,7 @@
    "name": "tkambio",
    "buy": 3.465,
    "sell": 3.503,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "tkambio-5000",
@@ -216,7 +200,7 @@
    "name": "tkambio_5000",
    "buy": 3.468,
    "sell": 3.5,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "tkambio-10000",
@@ -224,7 +208,7 @@
    "name": "tkambio_10000",
    "buy": 3.469,
    "sell": 3.499,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "tucambista",
@@ -232,7 +216,7 @@
    "name": "tucambista",
    "buy": 3.466,
    "sell": 3.5,
-   "timestamp": "2027-01-01T16:50:54Z"
+   "timestamp": "2027-01-01T17:51:14Z"
   },
   {
    "id": "westernunion",
@@ -240,10 +224,16 @@
    "name": "westernunion",
    "buy": 3.465,
    "sell": 3.49,
-   "timestamp": "2027-01-01T16:50:56Z"
+   "timestamp": "2027-01-01T17:51:15Z"
   }
  ],
  "failures": [
+  {
+   "source": "cambioseguro",
+   "reason": "blocked",
+   "error_type": "HTTPStatusError",
+   "message": "Client error '403 Forbidden' for url 'https://api.cambioseguro.com/api/v1.1/config/rates'"
+  },
   {
    "source": "cambiafx",
    "reason": "blocked",
@@ -255,24 +245,6 @@
    "reason": "blocked",
    "error_type": "HTTPStatusError",
    "message": "Client error '403 Forbidden' for url 'https://www.cambiomundial.com/backend/tasaCambio/daily'"
-  },
-  {
-   "source": "cambiosol",
-   "reason": "changed",
-   "error_type": "SourceParseError",
-   "message": "Failed to parse exchange rates from https://cambiosol.pe/. The structure may have changed."
-  },
-  {
-   "source": "defiperu",
-   "reason": "timeout",
-   "error_type": "TimeoutError",
-   "message": "source exceeded total timeout of 30 seconds"
-  },
-  {
-   "source": "dichikash",
-   "reason": "changed",
-   "error_type": "SourceParseError",
-   "message": "Failed to parse exchange rates from https://dichikash.com/ajax/dolar-compra.php. The structure may have changed."
   },
   {
    "source": "dolarex",
@@ -288,15 +260,15 @@
   },
   {
    "source": "mercadocambiario",
-   "reason": "changed",
-   "error_type": "SourceParseError",
-   "message": "Failed to parse exchange rates from https://www.mercadocambiario.pe/api/mercado/get/admin-data. The structure may have changed."
+   "reason": "blocked",
+   "error_type": "HTTPStatusError",
+   "message": "Client error '403 Forbidden' for url 'https://www.mercadocambiario.pe/api/mercado/get/admin-data'"
   },
   {
    "source": "metafx",
-   "reason": "timeout",
-   "error_type": "TimeoutError",
-   "message": "source exceeded total timeout of 30 seconds"
+   "reason": "blocked",
+   "error_type": "HTTPStatusError",
+   "message": "Client error '401 Unauthorized' for url 'https://metafxperu.com/obtener_tasas.php'"
   }
  ]
 }
