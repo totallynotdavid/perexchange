@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T23:52:17Z",
+ "generated_at": "2027-01-02T00:52:17Z",
  "library_version": "2.1.0",
  "rates": [
   {
@@ -8,7 +8,7 @@
    "name": "cambioseguro",
    "buy": 3.467,
    "sell": 3.5,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "cambioseguro-comparative",
@@ -16,7 +16,7 @@
    "name": "cambioseguro_comparative",
    "buy": 3.4523,
    "sell": 3.5244,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "cambioseguro-paralelo",
@@ -24,7 +24,7 @@
    "name": "cambioseguro_paralelo",
    "buy": 3.4482,
    "sell": 3.5222,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "chapacambio",
@@ -40,7 +40,7 @@
    "name": "chaskidolar",
    "buy": 3.455,
    "sell": 3.497,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "cambio-mundial",
@@ -112,7 +112,7 @@
    "name": "Gordito digital",
    "buy": 3.475,
    "sell": 3.495,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "metafx",
@@ -128,7 +128,7 @@
    "name": "dinekash",
    "buy": 3.45,
    "sell": 3.5,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "dollarhouse",
@@ -136,7 +136,7 @@
    "name": "dollarhouse",
    "buy": 3.481,
    "sell": 3.487,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "inticambio",
@@ -144,7 +144,7 @@
    "name": "inticambio",
    "buy": 3.48,
    "sell": 3.489,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "kambioonline",
@@ -160,7 +160,7 @@
    "name": "marketdollar",
    "buy": 3.47,
    "sell": 3.495,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "masscambio",
@@ -168,7 +168,7 @@
    "name": "masscambio",
    "buy": 3.405,
    "sell": 4.05,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "moneyhouse",
@@ -176,7 +176,7 @@
    "name": "moneyhouse",
    "buy": 3.482,
    "sell": 3.489,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "moneyplus",
@@ -184,7 +184,7 @@
    "name": "moneyplus",
    "buy": 3.4,
    "sell": 3.5,
-   "timestamp": "2027-01-01T23:51:46Z"
+   "timestamp": "2027-01-02T00:51:45Z"
   },
   {
    "id": "okane",
@@ -200,7 +200,7 @@
    "name": "srcambio",
    "buy": 3.47,
    "sell": 3.495,
-   "timestamp": "2027-01-01T23:51:46Z"
+   "timestamp": "2027-01-02T00:51:46Z"
   },
   {
    "id": "tkambio",
@@ -208,7 +208,7 @@
    "name": "tkambio",
    "buy": 3.465,
    "sell": 3.503,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "tkambio-5000",
@@ -216,7 +216,7 @@
    "name": "tkambio_5000",
    "buy": 3.468,
    "sell": 3.5,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "tkambio-10000",
@@ -224,7 +224,7 @@
    "name": "tkambio_10000",
    "buy": 3.469,
    "sell": 3.499,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "tucambista",
@@ -232,7 +232,7 @@
    "name": "tucambista",
    "buy": 3.466,
    "sell": 3.499,
-   "timestamp": "2027-01-01T23:51:47Z"
+   "timestamp": "2027-01-02T00:51:47Z"
   },
   {
    "id": "westernunion",
@@ -240,7 +240,7 @@
    "name": "westernunion",
    "buy": 3.465,
    "sell": 3.49,
-   "timestamp": "2027-01-01T23:51:48Z"
+   "timestamp": "2027-01-02T00:51:48Z"
   }
  ],
  "failures": [
